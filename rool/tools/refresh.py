@@ -45,6 +45,17 @@ FILES = [
     ("dev/rool/instructions/scripts/hymns.py", "hymns/hymns.py"),
 ]
 
+# the hand-maintained documentation, mirrored so Docs/ cannot drift from the repo
+DOCS = [
+    ("GoodTeaching.md",   "Good Teaching/Docs/GoodTeaching.md"),
+    ("magazines.md",      "Good Teaching/Docs/magazines.md"),
+    ("Ministry Texts.md", "Good Teaching/Docs/Ministry Texts.md"),
+    ("Scripture Text.md", "Good Teaching/Docs/Scripture Text.md"),
+    ("Hymns.md",          "Good Teaching/Docs/Hymns.md"),
+    ("README.md",         "Good Teaching/Docs/README.md"),
+]
+FILES = FILES + [("dev/rool/instructions/" + src, dest) for src, dest in DOCS]
+
 STATE_DIR, STATE_FILE = "Good Teaching", "manifest.json"
 
 
@@ -226,8 +237,8 @@ def checks(dest):
         txt = sum(1 for root, _, fs in os.walk(os.path.join(dest, "ministry"))
                   for f in fs if f.endswith(".txt"))
         print(f"  ministry: {txt} text files, {vols} volumes, {arts} articles")
-        if arts != 13448:
-            print("    ! expected 13,448 articles; if new text has been added, "
+        if arts != 13662:
+            print("    ! expected 13,662 articles; if new text has been added, "
                   "index.json needs regenerating in the repository")
             ok = False
         if vols and txt and txt - 1 != vols:

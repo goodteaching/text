@@ -29,7 +29,7 @@ Four data sets, from the `dev/text/` folders of the repository.
 | Folder | Contents | Files | Size |
 |---|---|---|---|
 | `ministry/` | 390 volumes of ministry text, 13,662 articles, `index.json`, `authors.json`, `jt_initials.json` | 391 `.txt` + indexes | ~219 MB |
-| `magazines/` | 1,293 magazine issues — *A Word in its Season* (644) and *Notes of Ministry* (649) | 1,293 `.json` | ~75 MB |
+| `magazines/` | 1,295 magazine issues — *A Word in its Season* (645) and *Notes of Ministry* (650) | 1,295 `.json` | ~75 MB |
 | `bible/` | KJV and Darby verse text, with `expand.py` | 2 JSON + 2 folders | ~22 MB |
 | `hymns/` | 456 hymns in EN/DE/IT/NL, index, `hymns.py` | 2 files + 1 index | ~3 MB |
 
@@ -112,7 +112,7 @@ find /rool-drive/ministry -name '*.txt' | wc -l                        # 391
 jq '[.[] | .articles | length] | add' /rool-drive/ministry/index.json  # 13662
 jq 'length' /rool-drive/ministry/index.json                            # 390
 jq '.sheets.entries | length' /rool-drive/ministry/jt_initials.json    # 8969
-ls /rool-drive/magazines/*/*.json | wc -l                              # 1293
+ls /rool-drive/magazines/*/*.json | wc -l                              # 1295
 python3 /rool-drive/hymns/hymns.py --hymn 272                          # When I survey
 python3 /rool-drive/bible/expand.py --trans Darby "@John 3: 16"        # For God so loved
 ```
@@ -123,7 +123,7 @@ and should be investigated rather than absorbed. Two particular cases:
 - **article count above 13,662** — text has been added and `index.json` needs
   regenerating in the repository (`rool/instructions/scripts/build_index.py`),
   otherwise the new articles are unreachable through the index.
-- **magazine count above 1,293** — a new issue has been added; good news, and the
+- **magazine count above 1,295** — a new issue has been added; good news, and the
   only thing to do is note the new figure here.
 
 ## 6. House rules
