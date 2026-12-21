@@ -70,6 +70,11 @@ with open(os.path.abspath(__file__), "rb") as _f:
 HOUSE_RULES = "Good Teaching/Docs/GoodTeaching.md"
 # a prompt that repeats the house rules word for word, and must not drift from them
 RECREATE_PROMPT = "Good Teaching/Prompts/Recreate Good Teaching Prompt.md"
+# the other sources of the core memory objects (recreate prompt step 4)
+MEMORY_SOURCES = {
+    RECREATE_PROMPT: "library reference",
+    "Good Teaching/Prompts/Machine Settings.md": "tone of voice, custom instructions",
+}
 
 STATE_DIR, STATE_FILE = "Good Teaching", "manifest.json"
 
@@ -319,8 +324,17 @@ def house_rules_notice(written, previous, check_only=False, dest=None):
             print(f"  section 6 of {HOUSE_RULES} word for word; {len(drift)} rule(s) differ,")
             print(f"  starting: {drift[0][:70]}...")
             print("  Section 6 is the authority. Fix the prompt in the repository.")
-    if HOUSE_RULES not in written or not previous:
-        return                    # unchanged, or a first build (which reads it anyway)
+    if not previous:
+        return                    # a first build sets up memory anyway
+    changed = [(p, objs) for p, objs in MEMORY_SOURCES.items() if p in written]
+    if changed:
+        print()
+        print(f"MEMORY {'WOULD CHANGE' if check_only else 'CHANGED'}: "
+              + "; ".join(f"{objs} (from {p})" for p, objs in changed))
+        print("  redo step 4 of the recreate prompt for those core memory objects,")
+        print("  copying the bodies exactly.")
+    if HOUSE_RULES not in written:
+        return
     print()
     print(f"HOUSE RULES {'WOULD CHANGE' if check_only else 'CHANGED'}: {HOUSE_RULES}")
     print("  re-read its section 6 and replace the house rules held in the")
