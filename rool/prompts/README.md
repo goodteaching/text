@@ -19,8 +19,8 @@ already in place.
 `Recreate Good Teaching Prompt.md` stands on its own and replaces the three above
 on a new machine. It repeats the house rules from section 6 of `GoodTeaching.md`
 word for word; section 6 is the authority, and a refresh warns
-(`HOUSE RULES OUT OF STEP`) if the prompt drifts from it. Both files are mirrored
-to `/rool-drive/Good Teaching/Prompts/` by every refresh.
+(`HOUSE RULES OUT OF STEP`) if the prompt drifts from it. Every file in this
+folder is mirrored to `/rool-drive/Good Teaching/Prompts/` by every refresh.
 
 The authoritative copies of the two scripts live in
 `rool/instructions/scripts/`. The prompts embed them as they stood when written;
