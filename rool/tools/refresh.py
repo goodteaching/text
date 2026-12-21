@@ -43,7 +43,15 @@ DIRS = [
 FILES = [
     ("dev/rool/instructions/scripts/expand.py", "bible/expand.py"),
     ("dev/rool/instructions/scripts/hymns.py", "hymns/hymns.py"),
+] + [
+    # the instruction documents, mirrored so the machine reads the current wording
+    ("dev/rool/instructions/" + name, "Good Teaching/Docs/" + name)
+    for name in ("GoodTeaching.md", "README.md", "Scripture Text.md",
+                 "Ministry Texts.md", "Hymns.md", "magazines.md")
 ]
+
+# the document whose section 6 holds the house rules kept in the machine's memory
+HOUSE_RULES = "Good Teaching/Docs/GoodTeaching.md"
 
 STATE_DIR, STATE_FILE = "Good Teaching", "manifest.json"
 
@@ -123,8 +131,8 @@ def main():
 
     if args.check or not todo:
         summarise(new, changed, removed, len(current) - len(todo), args.check)
-        if not args.check:
-            return 0
+        if args.check:
+            house_rules_notice(todo, previous, check_only=True)
         return 0
 
     print(f"downloading {len(todo)} of {len(current)} files from {REPO} @ {args.branch} ...")
@@ -168,6 +176,7 @@ def main():
     if not args.quiet:
         print(f"  written in {time.time() - t0:.0f}s")
     summarise(new, changed, removed, len(current) - len(todo), False)
+    house_rules_notice([p for p in todo if p not in dict(failed)], previous)
 
     if failed:
         optional = [f for f in failed if f[0] in (d for _, d in FILES)]
@@ -213,6 +222,20 @@ def summarise(new, changed, removed, same, check_only):
         print(f"      ... and {len(removed) - 10} more")
     print(("would write" if check_only else "wrote")
           + f" {len(new) + len(changed)}, deleted {len(removed)}; {same} unchanged")
+
+
+def house_rules_notice(written, previous, check_only=False):
+    """The refresh writes files; it cannot reach the machine's memory. When the
+    house rules document changes, say so loudly, so the agent running the
+    refresh re-reads section 6 into memory (see GoodTeaching.md section 3)."""
+    if HOUSE_RULES not in written or not previous:
+        return                    # unchanged, or a first build (which reads it anyway)
+    print()
+    print(f"HOUSE RULES {'WOULD CHANGE' if check_only else 'CHANGED'}: {HOUSE_RULES}")
+    print("  re-read its section 6 and replace the house rules held in the")
+    print("  machine's memory with it (on Rool: /space/library/house-rules.json).")
+    print("  The machine instructions in the Rool app's settings are not updated")
+    print("  by a refresh; the owner pastes any change there by hand.")
 
 
 def checks(dest):
