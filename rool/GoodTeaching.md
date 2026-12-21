@@ -62,6 +62,21 @@ The refresh also mirrors the instruction documents into
 `/rool-drive/Good Teaching/Docs/` and every prompt in `prompts/` into
 `/rool-drive/Good Teaching/Prompts/`.
 
+**Then set up the machine's memory.** The data alone is not the library: four
+objects go into core memory so they hold in every conversation. Follow step 4 of
+`/rool-drive/Good Teaching/Prompts/Recreate Good Teaching Prompt.md` exactly; it
+gives the collection, its fields and the bodies.
+
+| Object | Kind | Body from |
+|---|---|---|
+| Good Teaching — house rules | rules | section 6 below (step 4 repeats it as plain text) |
+| Good Teaching — library reference | reference | step 4 of the recreate prompt |
+| Good Teaching — tone of voice | tone | `Prompts/Machine Settings.md`, box 1 |
+| Good Teaching — custom instructions | instructions | `Prompts/Machine Settings.md`, "Core memory copy" |
+
+The settings boxes in the Rool app cannot be set by a machine, which is why their
+rules are in memory too; the four bodies fit the 8,000-byte core-memory budget.
+
 ## 3. Refresh from repo
 
 ```bash
@@ -95,9 +110,11 @@ files only; it cannot change the machine's memory. When `GoodTeaching.md` has
 changed the refresh ends with a `HOUSE RULES CHANGED` line. Whenever it does,
 re-read section 6 of `Good Teaching/Docs/GoodTeaching.md` and replace the house
 rules held in memory with it (on Rool, `/space/library/house-rules.json`), so a
-plain "Refresh from repo" is enough to carry a new rule to every machine. The
-machine instructions in the Rool app's settings are outside the reach of any
-refresh: if section 6 contradicts them, tell the owner what to paste there.
+plain "Refresh from repo" is enough to carry a new rule to every machine. In the
+same way, a `MEMORY CHANGED` line names the other memory objects whose source
+changed (the recreate prompt or `Machine Settings.md`); redo step 4 of the
+recreate prompt for those. The settings boxes in the Rool app are outside the
+reach of any refresh, but memory carries their rules, so nobody has to paste.
 
 **Re-run the checks after any refresh.** If the repository gains text files but
 `ministry/index.json` is not regenerated, the article count falls out of step and

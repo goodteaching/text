@@ -44,11 +44,13 @@ Build the Good Teaching library on this machine, from scratch, and set up its me
    magazines.md (issue schema). Keep all the .md files on the machine, in
    /rool-drive/Good Teaching/Docs/, since they are the manual.
 
-4. Put the house rules and the library reference into machine memory, as a
-   /space collection named "library" (schemaOrgType "CreativeWork") with fields
-   name (string), kind (enum: rules, reference), body (string), and two objects
-   marked "core": true so they hold in every conversation. Write these two
-   bodies as given:
+4. Put the house rules, the library reference and the machine settings into
+   machine memory, as a /space collection named "library" (schemaOrgType
+   "CreativeWork") with fields name (string), kind (enum: rules, reference,
+   tone, instructions), body (string), and four objects marked "core": true so
+   they hold in every conversation. The settings boxes in the Rool app cannot
+   be set by a machine, so memory carries their rules too. Write the first two
+   bodies as given here:
 
    name: Good Teaching — house rules        kind: rules
    body:
@@ -77,10 +79,22 @@ python3 /rool-drive/hymns/hymns.py --hymn 272                      (also --scan;
 Refresh from repo: python3 "/rool-drive/Good Teaching/refresh.py"  (--check to preview; manifest.json tracks blobs). Re-run the section-5 checks after any refresh.
 
 READING THE TEXTS: index.json line is 1-based and points at the title, so sed -n '3,40p' file reads from the title. Find an article by index, not by grepping titles (they recur across volumes).
-QUIRKS: jt_initials.json is the JT initials index and applies only to jt/ — for any other folder, the speaker is the writer whose folder the file sits in. Page numbers sit at the start of a page in the source as {N} — strip the braces when citing (p. 358); a line `{#…}` is a markdown volume-title heading, so print the title plainly (CHRIST IN US) and never the marker. Hymn references look like `272:4); 512 across the ministry, 505 resolve, seven point above hymn 456 and are outside the collection. @-lines are the Scriptures read under a title; 9,236 of them (8,667 before the gvw volumes, which add 502; the Gray volumes add 67). 8,627 of the original 8,667 resolve; the rest are misprints or prose — report them, never invent a reference. In index.json the gvw `pages` value equals its article count: not a real page count, do not cite it. In a jt/ file the number in the article header is the Ministry-series numbering, not the scribe volume; to identify a speaker use the filename number and jt_initials.json. If a refresh prints HOUSE RULES CHANGED, re-read section 6 of Good Teaching/Docs/GoodTeaching.md and replace the house rules in /space/library/house-rules.json with it.
+QUIRKS: jt_initials.json is the JT initials index and applies only to jt/ — for any other folder, the speaker is the writer whose folder the file sits in. Page numbers sit at the start of a page in the source as {N} — strip the braces when citing (p. 358); a line `{#…}` is a markdown volume-title heading, so print the title plainly (CHRIST IN US) and never the marker. Hymn references look like `272:4); 512 across the ministry, 505 resolve, seven point above hymn 456 and are outside the collection. @-lines are the Scriptures read under a title; 9,236 of them (8,667 before the gvw volumes, which add 502; the Gray volumes add 67). 8,627 of the original 8,667 resolve; the rest are misprints or prose — report them, never invent a reference. In index.json the gvw `pages` value equals its article count: not a real page count, do not cite it. In a jt/ file the number in the article header is the Ministry-series numbering, not the scribe volume; to identify a speaker use the filename number and jt_initials.json. If a refresh prints HOUSE RULES CHANGED, re-read section 6 of Good Teaching/Docs/GoodTeaching.md and replace the house rules in /space/library/house-rules.json with it. If it prints MEMORY CHANGED, redo step 4 of Good Teaching/Prompts/Recreate Good Teaching Prompt.md for the objects it names.
+
+   The other two bodies come from /rool-drive/Good Teaching/Prompts/Machine
+   Settings.md, which the build has just mirrored. Copy them exactly:
+
+   name: Good Teaching — tone of voice          kind: tone
+   body: the text of "Box 1 — Tone of voice", verbatim
+
+   name: Good Teaching — custom instructions    kind: instructions
+   body: the text of "Core memory copy", verbatim
+
+   The four bodies together come to about 7,200 bytes, inside the 8,000-byte
+   core-memory budget. Do not pad or paraphrase them.
 
 5. Report back: the counts, the two tool test results, where the files are, and
-   confirmation that the two memory objects are in place. Then try one real
+   confirmation that the four memory objects are in place. Then try one real
    question against the library, such as "what did Mr Darby say about the
    atonement in jt27", citing article title, file and page.
 ```
@@ -102,11 +116,12 @@ python3 "/rool-drive/Good Teaching/refresh.py" --check  # what would change
 
 The two boxes in **Settings → Customization** — tone of voice and custom
 instructions — live on the account side. Nothing on the machine's disk holds them,
-so no build can read them out or re-apply them. The friend pastes them in.
+so no build can read them out or re-apply them. Step 4 therefore puts their rules
+into core memory, and pasting them into the boxes is optional.
 
 The paste-ready text for both boxes is in
-`/rool-drive/Good Teaching/Prompts/Machine Settings.md`. Give them that file
-alongside this one.
+`/rool-drive/Good Teaching/Prompts/Machine Settings.md`, which every refresh
+brings down.
 
 The rules that shape behaviour belong in custom instructions, not the tone preset:
 Reverential voice; servants and brothers, never "man"; Mr with the surname in the
@@ -115,8 +130,8 @@ only, never outside sources; never speculate; cite title, file and page. Where t
 custom instructions and the library's house rules in memory differ, the house rules
 prevail.
 
-Everything else is covered by the build: the house rules and library reference go
-in as core memory (step 4). The machine's name and any custom domain are set in
+Everything else is covered by the build: the house rules, library reference, tone
+and custom instructions go in as core memory (step 4). The machine's name and any custom domain are set in
 **Settings → General** after it is created.
 
 ## What is *not* in this prompt
