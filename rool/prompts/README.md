@@ -10,9 +10,17 @@ has to be fetched from anywhere but `raw.githubusercontent.com`.
 | `Setting Up Scripture Text Prompt.md` | `bible/KJV.json`, `Darby.json`, `expand.py` |
 | `Adding Hymn Search Prompt.md` | `hymns/hymns.json`, `hymns.py`, notes |
 | `Adding JT Initials Prompt.md` | `ministry/jt_initials.json` from the spreadsheet (attach the .xlsx) |
+| `Recreate Good Teaching Prompt.md` | The whole library on a fresh machine: the build, the checks, the memory objects (house rules, library reference) and a note on the machine settings |
+| `Machine Settings.md` | Nothing on disk: the tone-of-voice and custom-instructions text to paste by hand into the Rool app's Settings → Customization. Those settings are account-side, so no script or refresh can write them |
 
 Run them in that order: hymns and JT initials both assume the ministry texts are
 already in place.
+
+`Recreate Good Teaching Prompt.md` stands on its own and replaces the three above
+on a new machine. It repeats the house rules from section 6 of `GoodTeaching.md`
+word for word; section 6 is the authority, and a refresh warns
+(`HOUSE RULES OUT OF STEP`) if the prompt drifts from it. Both files are mirrored
+to `/rool-drive/Good Teaching/Prompts/` by every refresh.
 
 The authoritative copies of the two scripts live in
 `rool/instructions/scripts/`. The prompts embed them as they stood when written;

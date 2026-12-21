@@ -177,6 +177,9 @@ refresh says so and the memory copy is replaced from it (section 3).
   A meeting transcribed with several speakers is a **reading**; a single
   continuous address is an **address**. A hymn or a poem printed in an issue is
   still an article.
+- **These rules prevail.** Where they and the machine's custom instructions in
+  the Rool app differ, these rules bind: they are the current wording, kept so
+  by a refresh; the settings box is only a copy.
 
 ## 7. Known quirks of the source
 
