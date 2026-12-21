@@ -48,10 +48,16 @@ FILES = [
     ("dev/rool/instructions/" + name, "Good Teaching/Docs/" + name)
     for name in ("GoodTeaching.md", "README.md", "Scripture Text.md",
                  "Ministry Texts.md", "Hymns.md", "magazines.md")
+] + [
+    # the whole-machine build prompt and the text pasted into the Rool app's settings
+    ("dev/rool/instructions/prompts/" + name, "Good Teaching/Prompts/" + name)
+    for name in ("Recreate Good Teaching Prompt.md", "Machine Settings.md")
 ]
 
 # the document whose section 6 holds the house rules kept in the machine's memory
 HOUSE_RULES = "Good Teaching/Docs/GoodTeaching.md"
+# a prompt that repeats the house rules word for word, and must not drift from them
+RECREATE_PROMPT = "Good Teaching/Prompts/Recreate Good Teaching Prompt.md"
 
 STATE_DIR, STATE_FILE = "Good Teaching", "manifest.json"
 
@@ -176,7 +182,7 @@ def main():
     if not args.quiet:
         print(f"  written in {time.time() - t0:.0f}s")
     summarise(new, changed, removed, len(current) - len(todo), False)
-    house_rules_notice([p for p in todo if p not in dict(failed)], previous)
+    house_rules_notice([p for p in todo if p not in dict(failed)], previous, dest=dest)
 
     if failed:
         optional = [f for f in failed if f[0] in (d for _, d in FILES)]
@@ -224,10 +230,48 @@ def summarise(new, changed, removed, same, check_only):
           + f" {len(new) + len(changed)}, deleted {len(removed)}; {same} unchanged")
 
 
-def house_rules_notice(written, previous, check_only=False):
+def house_rules_bullets(text):
+    """The bullets of section 6 of GoodTeaching.md, each with its whitespace
+    collapsed, so they can be found in another document whatever its wrapping."""
+    lines = text.splitlines()
+    start = next((i for i, l in enumerate(lines) if l.startswith("## 6.")), None)
+    if start is None:
+        return []
+    bullets = []
+    for line in lines[start + 1:]:
+        if line.startswith("## "):
+            break
+        if line.startswith("- "):
+            bullets.append(line[2:].strip())
+        elif bullets and line.startswith("  ") and line.strip():
+            bullets[-1] += " " + line.strip()
+    return [" ".join(b.split()) for b in bullets]
+
+
+def house_rules_drift(dest):
+    """Section 6 bullets that the recreate prompt no longer carries word for word."""
+    rules, prompt = os.path.join(dest, HOUSE_RULES), os.path.join(dest, RECREATE_PROMPT)
+    if not (os.path.exists(rules) and os.path.exists(prompt)):
+        return []
+    with open(rules, encoding="utf-8") as f:
+        bullets = house_rules_bullets(f.read())
+    with open(prompt, encoding="utf-8") as f:
+        body = " ".join(f.read().split())
+    return [b for b in bullets if b not in body]
+
+
+def house_rules_notice(written, previous, check_only=False, dest=None):
     """The refresh writes files; it cannot reach the machine's memory. When the
     house rules document changes, say so loudly, so the agent running the
     refresh re-reads section 6 into memory (see GoodTeaching.md section 3)."""
+    if dest and (HOUSE_RULES in written or RECREATE_PROMPT in written):
+        drift = house_rules_drift(dest)
+        if drift:
+            print()
+            print(f"HOUSE RULES OUT OF STEP: {RECREATE_PROMPT} no longer repeats")
+            print(f"  section 6 of {HOUSE_RULES} word for word; {len(drift)} rule(s) differ,")
+            print(f"  starting: {drift[0][:70]}...")
+            print("  Section 6 is the authority. Fix the prompt in the repository.")
     if HOUSE_RULES not in written or not previous:
         return                    # unchanged, or a first build (which reads it anyway)
     print()
