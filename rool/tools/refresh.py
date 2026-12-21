@@ -57,6 +57,9 @@ FILES = [
 ]
 
 SELF = "Good Teaching/refresh.py"
+# read now: when this is the durable copy, the refresh overwrites it
+with open(os.path.abspath(__file__), "rb") as _f:
+    RUNNING = _f.read()
 
 # the document whose section 6 holds the house rules kept in the machine's memory
 HOUSE_RULES = "Good Teaching/Docs/GoodTeaching.md"
@@ -245,12 +248,9 @@ def self_update(dest):
     if os.environ.get("GT_REFRESH_REEXEC"):
         return                    # already the new copy; never loop
     new = os.path.join(dest, SELF)
-    try:
-        with open(new, "rb") as a, open(os.path.abspath(__file__), "rb") as b:
-            if a.read() == b.read():
-                return            # e.g. a first build run from the same copy
-    except OSError:
-        pass
+    with open(new, "rb") as f:
+        if f.read() == RUNNING:
+            return                # e.g. a first build run from the same script
     print()
     print(f"refresh.py itself was updated from the repository; running the new copy")
     sys.stdout.flush()
