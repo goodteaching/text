@@ -8,27 +8,32 @@
 
 How it works, in three steps:
 
-  1. One request to the GitHub API lists every file in the repository with its
-     git blob id. This is the only thing that touches the network on a refresh
-     that has nothing to do.
+  1. Two requests to the GitHub API find the branch's latest commit and list
+     every file in it with its git blob id. These are the only things that
+     touch the network on a refresh that has nothing to do.
   2. The list is compared with the manifest written by the previous run. Files
      whose blob id is unchanged are skipped entirely — they are never downloaded.
-  3. New and changed files are fetched from raw.githubusercontent.com in
+  3. New and changed files are fetched from raw.githubusercontent.com, at that
+     commit, in
      parallel and written through a temporary file, so an interrupted run
      leaves no half-written text. Files deleted from the repository are deleted
      here too.
 
 The first build downloads the whole data set once (roughly 300 MB); later
 refreshes download only what has actually changed — a new magazine, a corrected
-text file — and typically cost one API call and a few seconds.
+text file — and typically cost two API calls and a few seconds.
 
 Stdlib only. Python 3.8 or later.
 """
 import argparse, concurrent.futures as cf, json, os, sys, time, urllib.parse, urllib.request
 
 REPO = "gtcraig/ministry"
-API = "https://api.github.com/repos/{repo}/git/trees/{branch}?recursive=1"
-RAW = "https://raw.githubusercontent.com/{repo}/{branch}/{path}"
+API = "https://api.github.com/repos/{repo}/git/trees/{commit}?recursive=1"
+HEAD = "https://api.github.com/repos/{repo}/commits/{branch}"
+# fetched by commit, not branch name: raw.githubusercontent.com caches a branch
+# for some minutes, so a refresh just after a push could store old content under
+# the new blob id and never correct it
+RAW = "https://raw.githubusercontent.com/{repo}/{commit}/{path}"
 UA = {"User-Agent": "good-teaching-refresh/1.0"}
 
 # repository folder -> folder under --dest
@@ -81,9 +86,16 @@ def get_bytes(url):
         return r.read()
 
 
-def listing(branch):
+def head_commit(branch):
+    req = urllib.request.Request(HEAD.format(repo=REPO, branch=urllib.parse.quote(branch, safe="")),
+                                 headers=dict(UA, Accept="application/vnd.github.sha"))
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read().decode().strip()
+
+
+def listing(commit):
     """destination-relative path -> git blob id, straight from the tree API."""
-    data = get_json(API.format(repo=REPO, branch=branch))
+    data = get_json(API.format(repo=REPO, commit=commit))
     if data.get("truncated"):
         sys.exit("the repository listing was truncated by GitHub; nothing was changed")
     out = {}
@@ -129,7 +141,8 @@ def main():
             previous = json.load(f).get("files", {})
 
     try:
-        current = listing(args.branch)
+        commit = head_commit(args.branch)
+        current = listing(commit)
     except Exception as e:
         sys.exit(f"could not read the repository listing\n  {e}")
 
@@ -153,7 +166,7 @@ def main():
     t0 = time.time()
 
     def grab(rel):
-        url = RAW.format(repo=REPO, branch=args.branch,
+        url = RAW.format(repo=REPO, commit=commit,
                          path=urllib.parse.quote(source_path(rel)))
         return rel, get_bytes(url)
 

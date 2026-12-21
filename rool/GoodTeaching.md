@@ -68,11 +68,12 @@ The refresh also mirrors the instruction documents into
 python3 "/rool-drive/Good Teaching/refresh.py"
 ```
 
-This is the whole of it. Under the surface it makes **one** request to the GitHub
-API for a listing of every file with its blob id, compares that list with the
+This is the whole of it. Under the surface it makes **two** requests to the GitHub
+API, for the branch's latest commit and a listing of every file in it with its
+blob id, compares that list with the
 manifest written by the previous run, and downloads only the files whose id has
 changed — plus any file that has appeared since, and deleting any that has gone.
-A refresh that has nothing to do costs one request and under a second; a refresh
+A refresh that has nothing to do costs two requests and under a second; a refresh
 that picks up a new magazine costs that plus the file itself.
 
 Useful variations:
@@ -207,7 +208,7 @@ Not faults, and not to be "fixed":
 |---|---|---|
 | `could not read the repository listing` | no network, or the branch name is wrong | check the branch; retry |
 | `HTTP Error 404` on a `.py` file | that branch does not carry the scripts yet | copy the tool from `dev/rool/instructions/scripts/` by hand |
-| `HTTP Error 403` after many runs | GitHub's unauthenticated limit of 60 listing requests an hour | wait an hour; normal refreshes use one |
+| `HTTP Error 403` after many runs | GitHub's unauthenticated limit of 60 listing requests an hour | wait an hour; normal refreshes use two |
 | Downloads stall | connection dropped | run again; nothing partial was kept |
 | Checks report a count mismatch | the repository changed | see section 5, then correct the total in this file |
 | Space is short | a first build needs about 300 MB | `du -sh /rool-drive/*` shows where it went |
