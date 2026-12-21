@@ -245,7 +245,13 @@ def house_rules_bullets(text):
             bullets.append(line[2:].strip())
         elif bullets and line.startswith("  ") and line.strip():
             bullets[-1] += " " + line.strip()
-    return [" ".join(b.split()) for b in bullets]
+    return [plain(b) for b in bullets]
+
+
+def plain(text):
+    """Whitespace collapsed and markdown emphasis and code marks dropped, so the
+    prompt's plain-text copy of the rules compares equal to section 6."""
+    return " ".join(text.replace("**", "").replace("`", "").split())
 
 
 def house_rules_drift(dest):
@@ -256,7 +262,7 @@ def house_rules_drift(dest):
     with open(rules, encoding="utf-8") as f:
         bullets = house_rules_bullets(f.read())
     with open(prompt, encoding="utf-8") as f:
-        body = " ".join(f.read().split())
+        body = plain(f.read())
     return [b for b in bullets if b not in body]
 
 
