@@ -37,6 +37,9 @@ DIRS = [
     ("dev/text/hymns", "hymns"),
     ("dev/text/bible", "bible"),
     ("dev/text/magazines", "magazines"),
+    # every prompt: the whole-machine build prompt, the text pasted into the Rool
+    # app's settings, and the stand-alone prompts for each data set
+    ("dev/rool/instructions/prompts", "Good Teaching/Prompts"),
 ]
 
 # repository file -> destination path relative to --dest
@@ -49,10 +52,11 @@ FILES = [
     for name in ("GoodTeaching.md", "README.md", "Scripture Text.md",
                  "Ministry Texts.md", "Hymns.md", "magazines.md")
 ] + [
-    # the whole-machine build prompt and the text pasted into the Rool app's settings
-    ("dev/rool/instructions/prompts/" + name, "Good Teaching/Prompts/" + name)
-    for name in ("Recreate Good Teaching Prompt.md", "Machine Settings.md")
+    # this script, so the durable copy never goes stale (see self_update)
+    ("dev/rool/instructions/scripts/refresh.py", "Good Teaching/refresh.py"),
 ]
+
+SELF = "Good Teaching/refresh.py"
 
 # the document whose section 6 holds the house rules kept in the machine's memory
 HOUSE_RULES = "Good Teaching/Docs/GoodTeaching.md"
@@ -182,7 +186,8 @@ def main():
     if not args.quiet:
         print(f"  written in {time.time() - t0:.0f}s")
     summarise(new, changed, removed, len(current) - len(todo), False)
-    house_rules_notice([p for p in todo if p not in dict(failed)], previous, dest=dest)
+    written = [p for p in todo if p not in dict(failed)]
+    house_rules_notice(written, previous, dest=dest)
 
     if failed:
         optional = [f for f in failed if f[0] in (d for _, d in FILES)]
@@ -196,7 +201,10 @@ def main():
             print(f"  {rel}: {err}")
         print("run again to retry — the manifest was not updated")
         return 1
-    return 0 if checks(dest) else 1
+    ok = checks(dest)
+    if SELF in written:
+        self_update(dest)         # does not return if the script has changed
+    return 0 if ok else 1
 
 
 def source_path(rel):
@@ -228,6 +236,26 @@ def summarise(new, changed, removed, same, check_only):
         print(f"      ... and {len(removed) - 10} more")
     print(("would write" if check_only else "wrote")
           + f" {len(new) + len(changed)}, deleted {len(removed)}; {same} unchanged")
+
+
+def self_update(dest):
+    """This script is mirrored like any other file. When the repository's copy
+    has changed, run the new one once, so that anything it now mirrors or checks
+    (and the old one did not) arrives in the same refresh."""
+    if os.environ.get("GT_REFRESH_REEXEC"):
+        return                    # already the new copy; never loop
+    new = os.path.join(dest, SELF)
+    try:
+        with open(new, "rb") as a, open(os.path.abspath(__file__), "rb") as b:
+            if a.read() == b.read():
+                return            # e.g. a first build run from the same copy
+    except OSError:
+        pass
+    print()
+    print(f"refresh.py itself was updated from the repository; running the new copy")
+    sys.stdout.flush()
+    os.environ["GT_REFRESH_REEXEC"] = "1"
+    os.execv(sys.executable, [sys.executable, new] + sys.argv[1:])
 
 
 def house_rules_bullets(text):

@@ -51,13 +51,16 @@ The first run downloads the whole data set, about 300 MB, in roughly half a
 minute on a good connection. It writes only into `/rool-drive` and leaves
 everything else alone. Python 3.8 or later; standard library only; no `pip`.
 
-Keep the script somewhere durable so that "Refresh from repo" is always one
-command:
+The build keeps its own durable copy at `/rool-drive/Good Teaching/refresh.py`,
+so "Refresh from repo" is always one command. That copy is mirrored like any
+other file: when the script changes in the repository, a refresh replaces it and
+runs the new copy at once, so no machine runs a stale script. (A copy older than
+December 2026 cannot update itself; replace it once by hand with the two
+commands above.)
 
-```bash
-mkdir -p "/rool-drive/Good Teaching"
-cp /tmp/refresh.py "/rool-drive/Good Teaching/refresh.py"
-```
+The refresh also mirrors the instruction documents into
+`/rool-drive/Good Teaching/Docs/` and every prompt in `prompts/` into
+`/rool-drive/Good Teaching/Prompts/`.
 
 ## 3. Refresh from repo
 
