@@ -13,8 +13,8 @@ text of every article:
 | Magazine | In the file | Issues |
 |---|---|---|
 | A Word in its Season (AWIIS), 1st Series | `code: "awiis"`, `series: 1` | 408: Nos 1–407 (March 1973 – February 2007), plus a supplement to No. 48 |
-| A Word in its Season (AWIIS), 2nd Series | `code: "awiis"`, `series: 2` | 236: Nos 1–236, from April 2007 |
-| Notes of Ministry (NOM) | `code: "nom"`, `series: null` | 649: Nos 1–648, plus No. 512A, from December 1972 |
+| A Word in its Season (AWIIS), 2nd Series | `code: "awiis"`, `series: 2` | Nos 1 onwards, from April 2007, one a month |
+| Notes of Ministry (NOM) | `code: "nom"`, `series: null` | Nos 1 onwards, plus No. 512A, from December 1972, one a month |
 
 The articles are mostly addresses (one speaker), readings (a conversation
 among several brothers, each marked by his initials), words at marriages and

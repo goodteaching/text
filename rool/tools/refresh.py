@@ -246,16 +246,28 @@ def checks(dest):
             index = json.load(f)
         vols = len(index)
         arts = sum(len(v.get("articles", [])) for v in index.values())
-        txt = sum(1 for root, _, fs in os.walk(os.path.join(dest, "ministry"))
-                  for f in fs if f.endswith(".txt"))
-        print(f"  ministry: {txt} text files, {vols} volumes, {arts} articles")
-        if arts != 13448:
-            print("    ! expected 13,448 articles; if new text has been added, "
-                  "index.json needs regenerating in the repository")
+        root = os.path.join(dest, "ministry")
+        txt = {os.path.relpath(os.path.join(r, f), root).replace(os.sep, "/")
+               for r, _, fs in os.walk(root) for f in fs if f.endswith(".txt")}
+        print(f"  ministry: {len(txt)} text files, {vols} volumes, {arts} articles")
+        # No expected totals here: they would need editing whenever text is added.
+        # What must hold is that index.json and the text files agree.
+        unindexed = sorted(t for t in txt - set(index) if "/symbols/" not in t)
+        missing = sorted(set(index) - txt)
+        if unindexed:
+            print(f"    ! {len(unindexed)} text file(s) not in index.json "
+                  f"(e.g. {unindexed[0]}); index.json needs regenerating in the repository")
             ok = False
-        if vols and txt and txt - 1 != vols:
-            print(f"    ! {txt} text files against {vols} volumes in index.json")
+        if missing:
+            print(f"    ! {len(missing)} volume(s) in index.json have no text file "
+                  f"(e.g. {missing[0]})")
             ok = False
+    mags = os.path.join(dest, "magazines")
+    if os.path.isdir(mags):
+        counts = {d: sum(1 for f in os.listdir(os.path.join(mags, d)) if f.endswith(".json"))
+                  for d in sorted(os.listdir(mags)) if os.path.isdir(os.path.join(mags, d))}
+        print(f"  magazines: {sum(counts.values())} issues ("
+              + ", ".join(f"{d} {n}" for d, n in counts.items()) + ")")
     script = os.path.join(dest, "hymns", "hymns.py")
     if os.path.exists(script):
         import subprocess
