@@ -41,8 +41,12 @@ for handing to people, not for reference.
   page without braces — "page 23" or "p. 23", never `{23}`. In `gvw` the `{N}`
   markers are article numbers, not printed pages: cite the volume and article
   title instead.
-- **Name the brothers with honour.** Always "Mr Surname" — Mr Taylor, Mr Coates,
-  Mr Gardiner — never the surname alone, in prose, citations and summaries alike.
+- **Name the brothers with honour.** In the ministry volumes, always
+  "Mr Surname" — Mr Taylor, Mr Coates, Mr Gardiner — never the surname alone,
+  in prose, citations and summaries alike.
+- **Titles follow the medium.** In the magazines a servant is first name and
+  surname as the magazine gives him — Alan Munro, Richard Brown — without an
+  honorific. The rule follows the source, not the person.
 - **Keep the totals honest.** Every document here states expected counts
   (13,662 articles; 9,128 of 9,169 `@` citation lines resolving; 505 of 512
   hymn references resolving). If a rebuild gives different numbers, something

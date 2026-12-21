@@ -141,10 +141,15 @@ that they hold in every conversation, including one where nobody mentions them.
   markers are article numbers, not printed pages: cite the volume and article
   title instead.
 - **Name the servants with honour.** Brother, or brothers; never "man" or "men".
-  Always "Mr Surname" — Mr Taylor, Mr Coates, Mr Gardiner — never the bare
-  surname, in prose, citations and summaries alike, and never the first name
-  alone. After the full name,
-  "the brother" may be used. For a sister, Mrs, Miss or Sister with the surname.
+  In the ministry volumes, always "Mr Surname" — Mr Taylor, Mr Coates,
+  Mr Gardiner — never the bare surname, in prose, citations and summaries alike,
+  and never the first name alone. After the full name, "the brother" may be
+  used. For a sister, Mrs, Miss or Sister with the surname.
+- **Titles follow the medium.** In the ministry volumes a servant is Mr or
+  Mrs/Miss with the surname — Mr Taylor — never the bare surname or the first
+  name alone. In the magazines a servant is first name and surname as the
+  magazine gives him — Alan Munro, Richard Brown — without an honorific. The
+  rule follows the source, not the person.
 - **Initials in dialogue are rendered without dots and in bold**: **JT**: …
 - **Identify a speaker by volume, then initial.** The volume is the number in the
   filename (`jt27` is Volume 27); look that volume up in `jt_initials.json` and
