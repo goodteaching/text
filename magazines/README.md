@@ -24,11 +24,12 @@ The scripts are in `dev/scripts` and use only the Python standard library.
 |-----------------------|----------------------------------------------------------------------|
 | `build_magazines.py`  | Reads calibre's `metadata.db` (read-only), finds each issue's EPUB and writes the JSON here. By default builds only issues that have no JSON yet. |
 | `EXCEPTIONS.md` (here) | Regenerated on every build: each irregularity in the keys and speakers that the build worked round, by issue. Fix the EPUB in calibre and rebuild to clear an entry. |
-| `update_magazines.cmd` / `update_magazines.py` | Switches to the `magazine` branch, runs the build for anything missing, commits the new files, and switches back. |
+| `update_magazines.cmd` / `update_magazines.py` | Switches to the `magazine` branch, brings it up to date with `main` (a conflicting magazine JSON file is rebuilt from calibre), runs the build for anything missing, commits, pushes, opens a PR into `main` (or reuses the open one), and switches back. Opening the PR needs the GitHub CLI (`gh auth login`); without it the script prints the link instead. |
 
 ```
-dev\scripts\update_magazines                 rem build what is missing and commit on 'magazine'
-dev\scripts\update_magazines --push          rem ... and push the branch
+dev\scripts\update_magazines                 rem build what is missing, commit on 'magazine', push and open a PR
+dev\scripts\update_magazines --no-pr         rem ... but don't open a PR
+dev\scripts\update_magazines --no-push       rem commit locally only
 dev\scripts\update_magazines --changed       rem also rebuild issues whose EPUB is newer than its JSON
 dev\scripts\update_magazines --issue 67      rem prefix the commit message with #67
 
