@@ -8,27 +8,32 @@
 
 How it works, in three steps:
 
-  1. One request to the GitHub API lists every file in the repository with its
-     git blob id. This is the only thing that touches the network on a refresh
-     that has nothing to do.
+  1. Two requests to the GitHub API find the branch's latest commit and list
+     every file in it with its git blob id. These are the only things that
+     touch the network on a refresh that has nothing to do.
   2. The list is compared with the manifest written by the previous run. Files
      whose blob id is unchanged are skipped entirely — they are never downloaded.
-  3. New and changed files are fetched from raw.githubusercontent.com in
+  3. New and changed files are fetched from raw.githubusercontent.com, at that
+     commit, in
      parallel and written through a temporary file, so an interrupted run
      leaves no half-written text. Files deleted from the repository are deleted
      here too.
 
 The first build downloads the whole data set once (roughly 300 MB); later
 refreshes download only what has actually changed — a new magazine, a corrected
-text file — and typically cost one API call and a few seconds.
+text file — and typically cost two API calls and a few seconds.
 
 Stdlib only. Python 3.8 or later.
 """
 import argparse, concurrent.futures as cf, json, os, sys, time, urllib.parse, urllib.request
 
 REPO = "gtcraig/ministry"
-API = "https://api.github.com/repos/{repo}/git/trees/{branch}?recursive=1"
-RAW = "https://raw.githubusercontent.com/{repo}/{branch}/{path}"
+API = "https://api.github.com/repos/{repo}/git/trees/{commit}?recursive=1"
+HEAD = "https://api.github.com/repos/{repo}/commits/{branch}"
+# fetched by commit, not branch name: raw.githubusercontent.com caches a branch
+# for some minutes, so a refresh just after a push could store old content under
+# the new blob id and never correct it
+RAW = "https://raw.githubusercontent.com/{repo}/{commit}/{path}"
 UA = {"User-Agent": "good-teaching-refresh/1.0"}
 
 # repository folder -> folder under --dest
@@ -37,6 +42,9 @@ DIRS = [
     ("dev/text/hymns", "hymns"),
     ("dev/text/bible", "bible"),
     ("dev/text/magazines", "magazines"),
+    # every prompt: the whole-machine build prompt, the text pasted into the Rool
+    # app's settings, and the stand-alone prompts for each data set
+    ("dev/rool/instructions/prompts", "Good Teaching/Prompts"),
 ]
 
 # repository file -> destination path relative to --dest
@@ -49,10 +57,14 @@ FILES = [
     for name in ("GoodTeaching.md", "README.md", "Scripture Text.md",
                  "Ministry Texts.md", "Hymns.md", "magazines.md")
 ] + [
-    # the whole-machine build prompt and the text pasted into the Rool app's settings
-    ("dev/rool/instructions/prompts/" + name, "Good Teaching/Prompts/" + name)
-    for name in ("Recreate Good Teaching Prompt.md", "Machine Settings.md")
+    # this script, so the durable copy never goes stale (see self_update)
+    ("dev/rool/instructions/scripts/refresh.py", "Good Teaching/refresh.py"),
 ]
+
+SELF = "Good Teaching/refresh.py"
+# read now: when this is the durable copy, the refresh overwrites it
+with open(os.path.abspath(__file__), "rb") as _f:
+    RUNNING = _f.read()
 
 # the document whose section 6 holds the house rules kept in the machine's memory
 HOUSE_RULES = "Good Teaching/Docs/GoodTeaching.md"
@@ -74,9 +86,16 @@ def get_bytes(url):
         return r.read()
 
 
-def listing(branch):
+def head_commit(branch):
+    req = urllib.request.Request(HEAD.format(repo=REPO, branch=urllib.parse.quote(branch, safe="")),
+                                 headers=dict(UA, Accept="application/vnd.github.sha"))
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read().decode().strip()
+
+
+def listing(commit):
     """destination-relative path -> git blob id, straight from the tree API."""
-    data = get_json(API.format(repo=REPO, branch=branch))
+    data = get_json(API.format(repo=REPO, commit=commit))
     if data.get("truncated"):
         sys.exit("the repository listing was truncated by GitHub; nothing was changed")
     out = {}
@@ -122,7 +141,8 @@ def main():
             previous = json.load(f).get("files", {})
 
     try:
-        current = listing(args.branch)
+        commit = head_commit(args.branch)
+        current = listing(commit)
     except Exception as e:
         sys.exit(f"could not read the repository listing\n  {e}")
 
@@ -146,7 +166,7 @@ def main():
     t0 = time.time()
 
     def grab(rel):
-        url = RAW.format(repo=REPO, branch=args.branch,
+        url = RAW.format(repo=REPO, commit=commit,
                          path=urllib.parse.quote(source_path(rel)))
         return rel, get_bytes(url)
 
@@ -182,7 +202,8 @@ def main():
     if not args.quiet:
         print(f"  written in {time.time() - t0:.0f}s")
     summarise(new, changed, removed, len(current) - len(todo), False)
-    house_rules_notice([p for p in todo if p not in dict(failed)], previous, dest=dest)
+    written = [p for p in todo if p not in dict(failed)]
+    house_rules_notice(written, previous, dest=dest)
 
     if failed:
         optional = [f for f in failed if f[0] in (d for _, d in FILES)]
@@ -196,7 +217,10 @@ def main():
             print(f"  {rel}: {err}")
         print("run again to retry — the manifest was not updated")
         return 1
-    return 0 if checks(dest) else 1
+    ok = checks(dest)
+    if SELF in written:
+        self_update(dest)         # does not return if the script has changed
+    return 0 if ok else 1
 
 
 def source_path(rel):
@@ -228,6 +252,23 @@ def summarise(new, changed, removed, same, check_only):
         print(f"      ... and {len(removed) - 10} more")
     print(("would write" if check_only else "wrote")
           + f" {len(new) + len(changed)}, deleted {len(removed)}; {same} unchanged")
+
+
+def self_update(dest):
+    """This script is mirrored like any other file. When the repository's copy
+    has changed, run the new one once, so that anything it now mirrors or checks
+    (and the old one did not) arrives in the same refresh."""
+    if os.environ.get("GT_REFRESH_REEXEC"):
+        return                    # already the new copy; never loop
+    new = os.path.join(dest, SELF)
+    with open(new, "rb") as f:
+        if f.read() == RUNNING:
+            return                # e.g. a first build run from the same script
+    print()
+    print(f"refresh.py itself was updated from the repository; running the new copy")
+    sys.stdout.flush()
+    os.environ["GT_REFRESH_REEXEC"] = "1"
+    os.execv(sys.executable, [sys.executable, new] + sys.argv[1:])
 
 
 def house_rules_bullets(text):
