@@ -45,6 +45,9 @@ or ask.
 
 ## The shape of one issue
 
+An issue is made up of **articles** — never "pieces". `articles[]` is the
+whole of the issue's text apart from the cover, contents page and back matter.
+
 ```
 issue
 ├── magazine, code, series, issue, number, title, date (YYYY-MM)
@@ -93,7 +96,8 @@ Work out who spoke an article in this order:
 2. **Readings:** no single speaker. Use each paragraph's `speaker` and the
    article's `initials` key (see below).
 3. **Extracts:** each paragraph may have a `source`, e.g.
-   `"J. Taylor (Vol. 47, p.11, 12)"`. That is the original author and
+   `"J. Taylor (Vol. 47, p.11, 12)"` or `"JB Stoney New Series Vol.8 pp.145,146"`
+   (printed as "Extract from …"). That is the original author and
    reference: the magazine is quoting him.
 
 Names are printed in several ways for the same man ("J. Renton",
@@ -205,6 +209,9 @@ For a reading, add the speaker: "… Calgary, 2nd July 2011 (W S Chellberg,
 WSC)".
 
 Quote the text exactly as it is in `paragraphs`. Do not tidy the wording.
+
+Refer to what an issue contains as its articles: "the four articles in *Notes
+of Ministry* No. 649", not "the four pieces".
 
 ## Limits
 
