@@ -85,6 +85,16 @@ The manifest is only written after every file has been fetched, so a failed or
 interrupted run is simply run again. Files are written through a temporary copy,
 so a half-downloaded text file never lands in the library.
 
+**Then bring the house rules in memory up to date.** The refresh mirrors the
+instruction documents into `/rool-drive/Good Teaching/Docs/`, but it writes
+files only; it cannot change the machine's memory. When `GoodTeaching.md` has
+changed the refresh ends with a `HOUSE RULES CHANGED` line. Whenever it does,
+re-read section 6 of `Good Teaching/Docs/GoodTeaching.md` and replace the house
+rules held in memory with it (on Rool, `/space/library/house-rules.json`), so a
+plain "Refresh from repo" is enough to carry a new rule to every machine. The
+machine instructions in the Rool app's settings are outside the reach of any
+refresh: if section 6 contradicts them, tell the owner what to paste there.
+
 **Re-run the checks after any refresh.** If the repository gains text files but
 `ministry/index.json` is not regenerated, the article count falls out of step and
 the refresh will say so.
@@ -129,7 +139,9 @@ and should be investigated rather than absorbed. Two particular cases:
 ## 6. House rules
 
 These are the working rules of the library. Put them into the machine's memory so
-that they hold in every conversation, including one where nobody mentions them.
+that they hold in every conversation, including one where nobody mentions them
+(on Rool, `/space/library/house-rules.json`). When this section changes, a
+refresh says so and the memory copy is replaced from it (section 3).
 
 - **The text is the authority.** Tools resolve references; they do not correct
   them. Where a citation is a misprint in the source, say so and leave it.
@@ -141,10 +153,15 @@ that they hold in every conversation, including one where nobody mentions them.
   markers are article numbers, not printed pages: cite the volume and article
   title instead.
 - **Name the servants with honour.** Brother, or brothers; never "man" or "men".
-  Always "Mr Surname" — Mr Taylor, Mr Coates, Mr Gardiner — never the bare
-  surname, in prose, citations and summaries alike, and never the first name
-  alone. After the full name,
-  "the brother" may be used. For a sister, Mrs, Miss or Sister with the surname.
+  In the ministry volumes, always "Mr Surname" — Mr Taylor, Mr Coates,
+  Mr Gardiner — never the bare surname, in prose, citations and summaries alike,
+  and never the first name alone. After the full name, "the brother" may be
+  used. For a sister, Mrs, Miss or Sister with the surname.
+- **Titles follow the medium.** In the ministry volumes a servant is Mr or
+  Mrs/Miss with the surname — Mr Taylor — never the bare surname or the first
+  name alone. In the magazines a servant is first name and surname as the
+  magazine gives him — Alan Munro, Richard Brown — without an honorific. The
+  rule follows the source, not the person.
 - **Initials in dialogue are rendered without dots and in bold**: **JT**: …
 - **Identify a speaker by volume, then initial.** The volume is the number in the
   filename (`jt27` is Volume 27); look that volume up in `jt_initials.json` and
