@@ -29,7 +29,7 @@ Four data sets, from the `dev/text/` folders of the repository.
 | Folder | Contents | Files | Size |
 |---|---|---|---|
 | `ministry/` | 390 volumes of ministry text, 13,662 articles, `index.json`, `authors.json`, `jt_initials.json` | 391 `.txt` + indexes | ~219 MB |
-| `magazines/` | 1,293 magazine issues — *A Word in its Season* (644) and *Notes of Ministry* (649) | 1,293 `.json` | ~75 MB |
+| `magazines/` | every issue of *A Word in its Season* and *Notes of Ministry*, one new issue of each a month (1,296 in December 2026; a refresh prints the current count) | one `.json` per issue | ~75 MB |
 | `bible/` | KJV and Darby verse text, with `expand.py` | 2 JSON + 2 folders | ~22 MB |
 | `hymns/` | 456 hymns in EN/DE/IT/NL, index, `hymns.py` | 2 files + 1 index | ~3 MB |
 
@@ -122,19 +122,21 @@ find /rool-drive/ministry -name '*.txt' | wc -l                        # 391
 jq '[.[] | .articles | length] | add' /rool-drive/ministry/index.json  # 13662
 jq 'length' /rool-drive/ministry/index.json                            # 390
 jq '.sheets.entries | length' /rool-drive/ministry/jt_initials.json    # 8969
-ls /rool-drive/magazines/*/*.json | wc -l                              # 1293
+ls /rool-drive/magazines/*/*.json | wc -l                              # grows monthly; see below
 python3 /rool-drive/hymns/hymns.py --hymn 272                          # When I survey
 python3 /rool-drive/bible/expand.py --trans Darby "@John 3: 16"        # For God so loved
 ```
 
-If a refresh reports different numbers, something has changed in the repository
-and should be investigated rather than absorbed. Two particular cases:
+The ministry totals change only when a volume is added. The refresh does not
+compare them with fixed numbers; it checks that `index.json` and the text files
+agree, and prints the totals. Two particular cases:
 
-- **article count above 13,662** — text has been added and `index.json` needs
-  regenerating in the repository (`rool/instructions/scripts/build_index.py`),
-  otherwise the new articles are unreachable through the index.
-- **magazine count above 1,293** — a new issue has been added; good news, and the
-  only thing to do is note the new figure here.
+- **a text file not in `index.json`** — text has been added and `index.json`
+  needs regenerating in the repository (`rool/instructions/scripts/build_index.py`),
+  otherwise the new articles are unreachable through the index. Once it is
+  regenerated, update the ministry figures in this file.
+- **the magazine count has risen** — a new issue has been added each month;
+  that is expected and nothing needs doing. Only a fall is worth investigating.
 
 ## 6. House rules
 
