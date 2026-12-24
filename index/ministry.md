@@ -1,6 +1,6 @@
 # Ministry Texts — Index
 
-Source: github.com/craigmckay/ministry, dev/text/ministry. Format per README.md:
+Source: github.com/goodteaching/ministry, dev/text/ministry. Format per README.md:
 
 - `{N}` page numbers · `{#...}` volume title · `$GROUP NAME` article groups (next `| City | Date` line)
 - Uppercase lines (>70% upper) are article titles; next line = Scriptures read

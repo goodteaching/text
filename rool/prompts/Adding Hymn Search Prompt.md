@@ -3,13 +3,13 @@ Set up searchable hymns on this machine.
 What to do, in order:
 
 1. Create `/rool-drive/hymns/` and download the two source files into it:
-   https://raw.githubusercontent.com/craigmckay/ministry/main/dev/text/hymns/hymns.json
-   https://raw.githubusercontent.com/craigmckay/ministry/main/dev/text/hymns/README.md
+   https://raw.githubusercontent.com/goodteaching/ministry/main/dev/text/hymns/hymns.json
+   https://raw.githubusercontent.com/goodteaching/ministry/main/dev/text/hymns/README.md
    (3.4 MB JSON: 456 hymns, full text in English, German, Italian and Dutch,
    ~8600 lines per language. Tables: hymn, hymn_line, hymn_de, hymn_line_de,
    hymn_it, hymn_line_it, hymn_nl, hymn_line_nl, authors, hymn_meter,
    hymn_schemes, hymn_scheme_categories. If raw.githubusercontent.com is
-   blocked, read the files from https://github.com/craigmckay/ministry/tree/main/dev/text/hymns)
+   blocked, read the files from https://github.com/goodteaching/ministry/tree/main/dev/text/hymns)
 
 2. Write the complete script below to `/rool-drive/hymns/hymns.py`, exactly as
    given (everything between the BEGIN/END markers, markers excluded), then
@@ -338,7 +338,7 @@ if __name__ == "__main__":
 
 456 hymns (English text) with German, Italian and Dutch translations, from
 `hymns.json` — the hymn tables of the ministry database. Source:
-github.com/craigmckay/ministry `dev/text/hymns`.
+github.com/goodteaching/ministry `dev/text/hymns`.
 
 ## Reference syntax
 
