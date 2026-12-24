@@ -6,7 +6,7 @@ the two lookup tools, the refresh script, the documentation, and the two memory
 objects that carry the house rules and the library reference.
 
 Nothing is attached and nothing is private: every byte comes from
-`gtcraig/ministry` over `raw.githubusercontent.com`.
+`craigmckay/ministry` over `raw.githubusercontent.com`.
 
 The machine needs the **pro** plan, or **plus** at a pinch. A first build is about
 315 MB on disk (ministry 215 MB, magazines 75 MB, bible 22 MB, hymns 3.4 MB);
@@ -20,7 +20,7 @@ standard's 1 GB is tight once conversations and objects are counted.
 Build the Good Teaching library on this machine, from scratch, and set up its memory.
 
 1. Fetch and follow the build document:
-   https://raw.githubusercontent.com/gtcraig/ministry/main/dev/rool/instructions/GoodTeaching.md
+   https://raw.githubusercontent.com/craigmckay/ministry/main/dev/rool/instructions/GoodTeaching.md
 
    It is the whole instruction for the data: what gets built, the two commands
    that build it, the folder layout, the checks and the house rules. Do what it
