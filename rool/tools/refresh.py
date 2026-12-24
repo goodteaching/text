@@ -27,7 +27,7 @@ Stdlib only. Python 3.8 or later.
 """
 import argparse, concurrent.futures as cf, json, os, sys, time, urllib.parse, urllib.request
 
-REPO = "gtcraig/ministry"
+REPO = "craigmckay/ministry"
 API = "https://api.github.com/repos/{repo}/git/trees/{commit}?recursive=1"
 HEAD = "https://api.github.com/repos/{repo}/commits/{branch}"
 # fetched by commit, not branch name: raw.githubusercontent.com caches a branch
