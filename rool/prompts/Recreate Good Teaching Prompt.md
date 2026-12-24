@@ -29,7 +29,7 @@ Build the Good Teaching library on this machine, from scratch, and set up its me
    is one command.
 
 2. Run the section 5 checks and report the numbers. Expect exactly:
-   391 .txt files in ministry, 390 index entries, 13,662 articles,
+   390 .txt files in ministry, 390 index entries, 13,662 articles,
    8,969 JT initials entries, 1,296 magazine issues (awiis 645, nom 651),
    hymns.py --hymn 272 -> "When I survey the wondrous cross",
    expand.py --trans Darby "@John 3: 16" -> "For God so loved the world".
@@ -68,7 +68,7 @@ These rules prevail. Where they and the machine's custom instructions in the Roo
    name: Good Teaching — library reference     kind: reference
    body:
 LIBRARY (refreshed Mon 21 Dec 2026; totals re-verified and docs updated):
-/rool-drive/ministry — 390 volumes, 13,662 articles, 16 writer folders (ajg cac chm dm fer grc gvw jbs jdg jgb jnd jr jt smc wj wjh), index.json, Index.md, authors.json (names by folder), volume_titles.json, jt_initials.json (8,969 entries, JT volumes 1-100 only). 391 txt files; dm/symbols/notes.txt is the crude exception, not in index.json.
+/rool-drive/ministry — 390 volumes, 13,662 articles, 15 writer folders (ajg cac chm fer grc gvw jbs jdg jgb jnd jr jt smc wj wjh), index.json, Index.md, authors.json (names by folder), volume_titles.json, jt_initials.json (8,969 entries, JT volumes 1-100 only). 390 txt files.
 /rool-drive/magazines — 1,296 issues: awiis/ (A Word in its Season, 645), nom/ (Notes of Ministry, 651).
 /rool-drive/bible — KJV.json, Darby.json, expand.py. /rool-drive/hymns — hymns.json, index, hymns.py. 456 hymns EN/DE/IT/NL; 13 tables in hymns.json.
 Full documentation: /rool-drive/Good Teaching/Docs/ (GoodTeaching.md build+checks, Ministry Texts.md, Scripture Text.md, Hymns.md, magazines.md).
