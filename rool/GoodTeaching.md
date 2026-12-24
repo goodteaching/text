@@ -28,7 +28,7 @@ Four data sets, from the `dev/text/` folders of the repository.
 
 | Folder | Contents | Files | Size |
 |---|---|---|---|
-| `ministry/` | 390 volumes of ministry text, 13,662 articles, `index.json`, `authors.json`, `jt_initials.json` | 391 `.txt` + indexes | ~219 MB |
+| `ministry/` | 390 volumes of ministry text, 13,662 articles, `index.json`, `authors.json`, `jt_initials.json` | 390 `.txt` + indexes | ~219 MB |
 | `magazines/` | every issue of *A Word in its Season* and *Notes of Ministry*, one new issue of each a month (1,296 in December 2026; a refresh prints the current count) | one `.json` per issue | ~75 MB |
 | `bible/` | KJV and Darby verse text, with `expand.py` | 2 JSON + 2 folders | ~22 MB |
 | `hymns/` | 456 hymns in EN/DE/IT/NL, index, `hymns.py` | 2 files + 1 index | ~3 MB |
@@ -139,7 +139,7 @@ the one that matches the work in hand. Paths are relative to `dev/rool/instructi
 The installer runs these itself at the end of a build. They can be run by hand:
 
 ```bash
-find /rool-drive/ministry -name '*.txt' | wc -l                        # 391
+find /rool-drive/ministry -name '*.txt' | wc -l                        # 390
 jq '[.[] | .articles | length] | add' /rool-drive/ministry/index.json  # 13662
 jq 'length' /rool-drive/ministry/index.json                            # 390
 jq '.sheets.entries | length' /rool-drive/ministry/jt_initials.json    # 8969

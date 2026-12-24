@@ -1,23 +1,21 @@
 # Ministry Texts
 
-391 text files — 390 volumes holding 13,662 articles by the Brethren teachers,
-plus a note on the symbols used in the text — with three indexes that make them
-searchable.
+390 text files, one per volume, holding 13,662 articles by the Brethren teachers,
+with three indexes that make them searchable.
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `text/ministry/<initials>/<initials><n>.txt` | the text, 16 writer folders |
+| `text/ministry/<initials>/<initials><n>.txt` | the text, 15 writer folders |
 | `text/ministry/index.json` | article index: 390 volumes, 13,662 articles (2.1 MB) |
 | `text/ministry/Index.md` | the same, readable, grouped by writer |
 | `text/ministry/authors.json` | writer folder → name: `{"smc": {"name": "S. McCallum", "fullname": "Stanley McCallum"}, ...}` |
 | `text/ministry/volume_titles.json` | fallback titles, from the goodteaching database, for volumes with no `{#...}` line |
 | `text/ministry/jt_initials.json` | the JT initials index: 8,969 entries, volumes 1–100 |
 | `text/ministry/JT Initials Index Entries.xlsx` | the source spreadsheet for the above |
-| `text/ministry/dm/symbols/notes.txt` | the symbols used in the text; the one file absent from `index.json` |
 
-Folders: `ajg cac chm dm fer grc gvw jbs jdg jgb jnd jr jt smc wj wjh`.
+Folders: `ajg cac chm fer grc gvw jbs jdg jgb jnd jr jt smc wj wjh`.
 
 **Writers.** Look a writer up in `authors.json` by folder name: it gives the
 short name used in `Index.md` and `index.json` and the full name. `jt` is
@@ -111,8 +109,8 @@ How to use it (for `jt/` only):
 
 | Measure | Expected |
 |---|---|
-| text files | 391 (390 volumes + `dm/symbols/notes.txt`) |
-| writer folders | 16 |
+| text files | 390 (one per volume) |
+| writer folders | 15 |
 | volumes in `index.json` | 390 |
 | articles | 13,662 |
 | `@` citation lines | 9,169 (9,128 resolving, 199,226 verses, measured with `expand.py` on 5 Nov 2026) |
