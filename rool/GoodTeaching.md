@@ -9,14 +9,14 @@ what has actually changed.
 One prompt builds it:
 
 > **Build the Good Teaching library from**
-> `https://raw.githubusercontent.com/gtcraig/ministry/main/dev/rool/instructions/GoodTeaching.md`
+> `https://raw.githubusercontent.com/goodteaching/ministry/main/dev/rool/instructions/GoodTeaching.md`
 
 And one command keeps it current:
 
 > **Refresh from repo**
 
 (The file in GitHub's web view is at
-`https://github.com/gtcraig/ministry/tree/main/dev/rool/instructions/GoodTeaching.md`.
+`https://github.com/goodteaching/ministry/tree/main/dev/rool/instructions/GoodTeaching.md`.
 Use the `raw.githubusercontent.com` address above when a machine is fetching it;
 the `github.com` address is the one to read in a browser.)
 
@@ -43,7 +43,7 @@ name, so either layout works. The installer keeps its own state in
 Two commands.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gtcraig/ministry/main/dev/rool/instructions/scripts/refresh.py -o /tmp/refresh.py
+curl -fsSL https://raw.githubusercontent.com/goodteaching/ministry/main/dev/rool/instructions/scripts/refresh.py -o /tmp/refresh.py
 python3 /tmp/refresh.py
 ```
 
@@ -232,7 +232,7 @@ Not faults, and not to be "fixed":
 
 ## 9. A different repository or branch
 
-The defaults are `gtcraig/ministry` and `main`. Pass `--branch` for a branch, and
+The defaults are `goodteaching/ministry` and `main`. Pass `--branch` for a branch, and
 for a fork edit `REPO` at the top of `refresh.py`. Nothing else in the script is
 repository-specific: the folder table `DIRS` and the tool table `FILES` are the
 only places the layout appears.
