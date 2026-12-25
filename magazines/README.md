@@ -18,8 +18,9 @@ calibre and rebuild the issue instead (see [Building](#building)).
 
 ## Building
 
-The scripts are not in this repository. For now they are in `dev/scripts` of
-[goodteaching/ministry](https://github.com/goodteaching/ministry), and they write to that repository. They use only the Python standard library.
+The scripts are in the `magazines` folder of the private `goodteaching/tools` repository,
+and they write to a checkout of this one: the folder `text` beside `tools`, or
+the one named by `GT_TEXT`. They use only the Python standard library.
 
 | Script                | What it does                                                         |
 |-----------------------|----------------------------------------------------------------------|
@@ -28,15 +29,15 @@ The scripts are not in this repository. For now they are in `dev/scripts` of
 | `update_magazines.cmd` / `update_magazines.py` | Switches to the `magazine` branch, brings it up to date with `main` (a conflicting magazine JSON file is rebuilt from calibre), runs the build for anything missing, commits, pushes, opens a PR into `main` (or reuses the open one), and switches back. Opening the PR needs the GitHub CLI (`gh auth login`); without it the script prints the link instead. |
 
 ```
-dev\scripts\update_magazines                 rem build what is missing, commit on 'magazine', push and open a PR
-dev\scripts\update_magazines --no-pr         rem ... but don't open a PR
-dev\scripts\update_magazines --no-push       rem commit locally only
-dev\scripts\update_magazines --changed       rem also rebuild issues whose EPUB is newer than its JSON
-dev\scripts\update_magazines --issue 67      rem prefix the commit message with #67
+magazines\update_magazines                 rem build what is missing, commit on 'magazine', push and open a PR
+magazines\update_magazines --no-pr         rem ... but don't open a PR
+magazines\update_magazines --no-push       rem commit locally only
+magazines\update_magazines --changed       rem also rebuild issues whose EPUB is newer than its JSON
+magazines\update_magazines --issue 67      rem prefix the commit message with #67
 
-python dev\scripts\build_magazines.py --all          rem rebuild everything (no git)
-python dev\scripts\build_magazines.py --ids 458      rem rebuild one issue by calibre book id
-python dev\scripts\build_magazines.py --library "D:\Calibre Library"
+python magazines\build_magazines.py --all          rem rebuild everything (no git)
+python magazines\build_magazines.py --ids 458      rem rebuild one issue by calibre book id
+python magazines\build_magazines.py --library "D:\Calibre Library"
 ```
 
 The library defaults to `%USERPROFILE%\Calibre Library` (or `CALIBRE_LIBRARY`
@@ -79,7 +80,7 @@ Issues with no EPUB (NOM 195–205) are read from their DOCX.
    but are not initials; Jnr / Snr stay in the name and appear in printed
    initials as `(Jr)` / `(Snr)` (`PvdB(Jr)`). Editor and publisher lines end
    the key.
-   **Known people.** `dev/scripts/magazine_people.json` lists men the keys name
+   **Known people.** `magazines/magazine_people.json` in `goodteaching/tools` lists men the keys name
    inconsistently. It can fix their initials everywhere (Bill W. Lovie is
    always `WWL`, in the key and in the text, whatever the issue printed) and
    fill a place the key leaves out. Add to it rather than editing JSON by hand.
