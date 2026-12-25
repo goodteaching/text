@@ -18,7 +18,8 @@ calibre and rebuild the issue instead (see [Building](#building)).
 
 ## Building
 
-The scripts are in `dev/scripts` and use only the Python standard library.
+The scripts are not in this repository. For now they are in `dev/scripts` of
+[goodteaching/ministry](https://github.com/goodteaching/ministry), and they write to that repository. They use only the Python standard library.
 
 | Script                | What it does                                                         |
 |-----------------------|----------------------------------------------------------------------|

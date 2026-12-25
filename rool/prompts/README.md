@@ -9,7 +9,7 @@ has to be fetched from anywhere but `raw.githubusercontent.com`.
 |---|---|
 | `Setting Up Scripture Text Prompt.md` | `bible/KJV.json`, `Darby.json`, `expand.py` |
 | `Adding Hymn Search Prompt.md` | `hymns/hymns.json`, `hymns.py`, notes |
-| `Adding JT Initials Prompt.md` | `ministry/jt_initials.json` from the spreadsheet (attach the .xlsx) |
+| `Adding JT Initials Prompt.md` | `initials/jt.json`, and the rules for using it |
 | `Recreate Good Teaching Prompt.md` | The whole library on a fresh machine: the build, the checks, the memory objects (house rules, library reference) and a note on the machine settings |
 | `Machine Settings.md` | The tone-of-voice and custom-instructions text for the Rool app's Settings → Customization (account-side, so no script can write them; pasting is optional), and the "Core memory copy" that the build puts into core memory instead |
 
@@ -23,5 +23,5 @@ word for word; section 6 is the authority, and a refresh warns
 folder is mirrored to `/rool-drive/Good Teaching/Prompts/` by every refresh.
 
 The authoritative copies of the two scripts live in
-`rool/instructions/scripts/`. The prompts embed them as they stood when written;
+`rool/tools/`. The prompts embed them as they stood when written;
 if a script is improved, update the matching prompt too.

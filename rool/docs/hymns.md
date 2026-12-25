@@ -7,12 +7,9 @@ tool that resolves the hymn references scattered through the ministry text.
 
 | File | Contents |
 |---|---|
-| `text/hymns/hymns.json` | the hymn tables, as exported from the ministry database |
-| `text/hymns/Hymns Index.md` | readable index: number, first line, author, metre, categories |
-| `rool/instructions/scripts/hymns.py` | lookup and search, stdlib only |
-
-In this repository they sit under `text/hymns/`; on a Rool drive they sit under
-`hymns/`. The script searches for both, so either layout works.
+| `hymns/hymns.json` | the hymn tables, as exported from the ministry database |
+| `hymns/Hymns Index.md` | readable index: number, first line, author, metre, categories |
+| `hymns/hymns.py` | lookup and search, stdlib only |
 
 ## Shape of `hymns.json`
 
@@ -45,15 +42,15 @@ the couplet quoted from it:
 "Love so amazing, so divine, <br>Demands my soul, my life, my all".  (`272:4)
 ```
 
-The number is `hymn_no`; the verse is `vers_no`. There are 512 such references
-across the 380 ministry files. **505 resolve.** The seven that do not point at
-hymn numbers above 456 — 464, 474, 475, 479, 487 — which are outside this
+The number is `hymn_no`; the verse is `vers_no`. There are 541 such references
+across the 389 ministry files. **534 resolve.** The seven that do not point at
+hymn numbers above 456 — 464, 472, 474, 475, 479, 487 — which are outside this
 collection. Say so; do not guess at their text.
 
 ## Commands
 
 ```bash
-S=rool/instructions/scripts/hymns.py
+S=hymns/hymns.py
 
 python3 $S --hymn 272                    # whole hymn, all languages
 python3 $S --hymn 272 --lang en          # English only
@@ -63,11 +60,11 @@ python3 $S --search 'Vater' --lang de --json
 python3 $S --search 'amazing|wondrous' --regex
 python3 $S --first-line 'When I survey'  # identify a hymn from its opening line
 python3 $S --scan ministry/jt/*.txt      # every reference in a file set
-python3 $S --index "text/hymns/Hymns Index.md"   # regenerate the index
+python3 $S --index "hymns/Hymns Index.md"   # regenerate the index
 ```
 
 `--lang` takes `all` (default), or any of `en,de,it,nl` separated by commas.
-The script finds `hymns/` by itself from anywhere in the repository.
+The script finds `hymns/` by itself.
 
 `--first-line` ignores case, punctuation and leading articles, so
 `--first-line 'of all the gifts'` finds 272.
