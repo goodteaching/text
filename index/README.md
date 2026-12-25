@@ -9,4 +9,5 @@ Made by scripts: do not edit these by hand.
 | `hymns.md` | Every hymn: number, first line, author, metre, categories | `hymns/hymns.json` |
 
 `ministry.json` and `ministry.md` have to be rebuilt after any change to the
-ministry texts, or the line numbers fall out of step.
+ministry texts, or the line numbers fall out of step. `index/build_index.py` in
+the private `goodteaching/tools` repository does that.
