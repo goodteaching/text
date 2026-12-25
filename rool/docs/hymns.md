@@ -7,31 +7,31 @@ tool that resolves the hymn references scattered through the ministry text.
 
 | File | Contents |
 |---|---|
-| `hymns/hymns.json` | the hymn tables, as exported from the ministry database |
+| `hymns/hymns.json` | the hymns, made by a script from the text files in the repository's `hymns/` folder |
 | `hymns/Hymns Index.md` | readable index: number, first line, author, metre, categories |
 | `hymns/hymns.py` | lookup and search, stdlib only |
 
 ## Shape of `hymns.json`
 
-It is a phpMyAdmin export: an array of 13 tables, each `{"type":"table","name":…,"data":[…]}`.
+It is an array: a header, then 13 tables, each `{"type":"table","name":…,"data":[…]}`.
 The useful ones:
 
 | Table | Rows | Fields |
 |---|---|---|
 | `hymn` | 456 | `hymn_no`, `meter`, `meter_id`, `author_id` |
-| `hymn_de` / `hymn_it` / `hymn_nl` | 456 / 456 / 455 | the same, per language |
+| `hymn_de` / `hymn_it` / `hymn_nl` | 456 each | the same, per language |
 | `hymn_line` | 8,613 | `hymn_no`, `vers_no`, `line_no`, `line_text` |
-| `hymn_line_de` / `_it` / `_nl` | 8,713 / 8,684 / 8,630 | the same, per language |
+| `hymn_line_de` / `_it` / `_nl` | 8,712 / 8,684 / 8,630 | the same, per language |
 | `authors` | 213 | `id`, `fullname`, `surname`, `firstnames`, `author_life`, `bio_url` |
 | `hymn_categories` | 544 | `hymn_no`, `category_id` |
 | `hymn_scheme_categories` | 14 | `id`, `code`, `name`, `scheme_id` |
-| `hymn_meter` | 180 | `id`, `meter`, `rhythm`, `chorus` |
+| `hymn_meter` | 178 | `id`, `meter`, `rhythm`, `chorus` |
 
 A verse is the set of `hymn_line` rows sharing `hymn_no` and `vers_no`, ordered
 by `line_no`. Every field is a string.
 
-**`vers_no = 0` is a chorus**, not a first verse, in hymns that carry one (mostly
-German). Do not print verse 0 as "verse 1".
+Verses are numbered from 1 in every language. A chorus has no mark of its own: it is
+stored as a verse, or as the last lines of verse 1 (hymn 122 shows both).
 
 ## Reference syntax in the ministry text
 

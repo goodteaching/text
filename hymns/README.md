@@ -1,161 +1,76 @@
-# Hymns data source
+# Hymns
 
-`hymns.json` is a phpMyAdmin (5.2.3) JSON export of the hymn tables from the
-`goodteaching_org_min` MySQL database. It holds 456 hymns with full text in
-English, German, Italian and Dutch, plus authors, metres and usage categories.
+The 456 hymns of the 1962 hymn book in English, German, Italian and Dutch, as plain text files.
 
-The file is treated as **read-only**: it is the export as produced, and new
-languages are added alongside it rather than edited into it (see
-[Adding a language](#adding-a-language)).
+| File | What it is | Edited by hand? |
+|---|---|---|
+| `en/` `de/` `it/` `nl/` | One file per hymn, `001.txt` to `456.txt`. The same number is the same hymn in every language | Yes |
+| `hymns.csv` | One row per hymn: first line, author, metre in each language, categories | Yes |
+| `authors.csv` `meters.csv` `categories.csv` `schemes.csv` | The lists that `hymns.csv` draws on | Yes |
+| `hymns.json` | Everything above in one file, for Rool and for search | No, made by a script |
 
-## File structure
+`hymns.json` and [`index/hymns.md`](../index/hymns.md) are made by `hymns/build_hymns.py` in the private `tools` repository. A change made in them by hand is lost at the next build.
 
-The top level is a JSON array of blocks, each with a `type`:
-
-| `type`     | Meaning                                                    |
-|------------|------------------------------------------------------------|
-| `header`   | Export tool and version. Ignore.                           |
-| `database` | Source database name. Ignore.                              |
-| `table`    | One table: `name` is the table name, `data` is its rows.   |
-
-Readers should locate tables by `name`, never by position in the array.
-
-**Every value is a string or `null`** — including ids and numbers
-(`"hymn_no":"12"`). Cast `hymn_no`, `vers_no`, `line_no`, `*_id` and
-`disp_order` to integers when loading.
-
-## Tables
-
-### Language tables
-
-Each language has a pair of tables. English has no suffix; every other
-language uses a lowercase ISO 639-1 suffix.
-
-| Language | Hymn table | Line table      | Hymns | Lines |
-|----------|------------|-----------------|------:|------:|
-| English  | `hymn`     | `hymn_line`     |   456 | 8,613 |
-| German   | `hymn_de`  | `hymn_line_de`  |   456 | 8,713 |
-| Italian  | `hymn_it`  | `hymn_line_it`  |   456 | 8,684 |
-| Dutch    | `hymn_nl`  | `hymn_line_nl`  |   455 | 8,630 |
-
-The language list is defined by this naming pattern, so a reader should
-discover languages from table names (`hymn` / `hymn_<xx>`) rather than
-hard-coding them.
-
-**`hymn[_xx]`** — one row per hymn.
-
-| Field       | Description                                                      |
-|-------------|------------------------------------------------------------------|
-| `hymn_no`   | Hymn number, 1–456. The same number is the same hymn in every language. |
-| `meter`     | Metre as printed in that language's book, e.g. `8.7.8.7. Dactylic`, `11.10.11.10. Dattilico.` Free text, display only. |
-| `meter_id`  | → `hymn_meter.id`. May differ between languages where the translation is in a different metre. |
-| `author_id` | → `authors.id`. Always the original (English) author; identical across languages. |
-
-**`hymn_line[_xx]`** — one row per printed line.
-
-| Field       | Description                         |
-|-------------|-------------------------------------|
-| `hymn_no`   | → `hymn[_xx].hymn_no`               |
-| `vers_no`   | Verse (stanza) number               |
-| `line_no`   | Line number within the verse        |
-| `line_text` | The line, UTF-8                     |
-
-Rows are **not guaranteed to be in order** in the file. Always sort by
-`(hymn_no, vers_no, line_no)` as integers. Treat `vers_no` / `line_no` as
-sort keys, not as display numbers — see [Known data issues](#known-data-issues).
-
-In the translations the first word (or words) of each hymn is capitalised,
-as in the printed books (`VON all den Gaben…`). English is not.
-
-### Shared tables
-
-**`authors`** (213 rows)
-
-| Field         | Description                                               |
-|---------------|-----------------------------------------------------------|
-| `id`          | Key. `9998` = Unknown, `9999` = Anonymous.                |
-| `fullname`    | Display name, e.g. `A. M. Toplady`. Always present.        |
-| `surname`     | Sort key. `null` for Unknown, Anonymous, Bernard of Clairvaux. |
-| `firstnames`  | Often `null`.                                             |
-| `author_life` | Dates as display text, including brackets: `(1740-1778)`.  |
-| `bio_url`     | External biography link, often `null`. All are `http://` and may be dead. |
-| `created`     | Always `null`. Ignore.                                    |
-| `modified`    | `YYYY-MM-DD HH:MM:SS` or `null`. Ignore.                  |
-
-**`hymn_meter`** (180 rows)
-
-| Field        | Description                                               |
-|--------------|-----------------------------------------------------------|
-| `id`         | Key                                                       |
-| `meter`      | Canonical metre, e.g. `C.M.`, `8.7.8.7.`                   |
-| `rhythm`     | `Dactylic`, `Iambic`, … or `null`                         |
-| `chorus`     | Chorus metre or `null`                                    |
-| `disp_order` | Sort order for listing metres                             |
-
-The same `meter` text appears on several rows that differ only by `rhythm`
-or `chorus`, so group tunes by `id`, not by `meter` text.
-
-**`hymn_schemes`** — schemes for classifying hymns by use: `1` GM (George
-Murray), `2` AD (Alan Davies). Only scheme 1 currently has categories.
-
-**`hymn_scheme_categories`** (14 rows) — `id`, `code`, `name`, `scheme_id`,
-`disp_order`. E.g. `SL1` "Service of God - Lord Jesus - 1st Hymn", `G`
-"Gospel". Several share `disp_order` 9; break ties by `id`.
-
-**`hymn_categories`** (544 rows) — links `hymn_no` → `category_id`
-(→ `hymn_scheme_categories.id`). A hymn can be in 1–4 categories; categories
-apply to the hymn in every language.
-
-## Relationships
+## A hymn file
 
 ```
-authors.id ◄── hymn[_xx].author_id
-hymn_meter.id ◄── hymn[_xx].meter_id
-hymn[_xx].hymn_no ◄── hymn_line[_xx].hymn_no
-hymn.hymn_no ◄── hymn_categories.hymn_no
-hymn_scheme_categories.id ◄── hymn_categories.category_id
-hymn_schemes.id ◄── hymn_scheme_categories.scheme_id
+# 1
+# meter: C.M.
+
+Of all the Gifts Thy love bestows,
+second line of verse 1
+...
+
+first line of verse 2
+...
 ```
+
+- The first line is `#` and the hymn number.
+- `# meter:` is the metre as that language's book prints it. `# note:` holds an instruction to the singers (German 310). `# translator:` may be added where it is known.
+- A blank line starts a new verse. Verses have no numbers in the file: the first is verse 1, and so on.
+- Save as UTF-8.
+
+## The lists
+
+They open in Excel. Save them as **CSV UTF-8**, or the accents are lost.
+
+- `hymns.csv`: `author` must match a `name` in `authors.csv`, and each `meter_xx` a `name` in `meters.csv`. `categories` holds codes from `categories.csv`, with a space between them.
+- The `id` columns are the website database's own numbers. The tune list uses the metre ids, so keep them.
+- Where the metre in `hymns.csv` and the `# meter:` line differ, it is only in wording: `11.10.11.10. Dactylic` is `11.10.11.10. Dattilico.` in the Italian book.
 
 ## Adding a language
 
-Do not edit `hymns.json`. Put each new language in its own file next to it,
-in exactly the same phpMyAdmin format, e.g. `hymns_fr.json` containing tables
-`hymn_fr` and `hymn_line_fr`.
+1. Make a folder named with the two-letter code, such as `fr/`, and add the files. They can be added a few at a time.
+2. Add a `meter_fr` column to `hymns.csv`, and fill it in for the hymns that are there.
+3. Before the build, add the language to `LANGS` and `LANG_NAMES` in `rool/tools/hymns.py`, so that Rool can read it.
+4. Run the build. It finds the language from the folder name.
 
-A reader should therefore:
+## `hymns.json`
 
-1. Load every `hymns*.json` file in this folder.
-2. Merge all `table` blocks by `name` (table names must be unique across files).
-3. Detect languages from the `hymn` / `hymn_<xx>` table names.
+A header, then a list of tables, each `{"type": "table", "name": ..., "data": [rows]}`. The layout is that of the old database export, so older readers still work. Find tables by name, not by position. Every value is a string or `null`.
 
-The easiest way to produce the file is to create the two tables in MySQL with
-the same columns as `hymn_de` / `hymn_line_de` and export just those two
-tables with phpMyAdmin's JSON export.
+| Table | Rows | Fields |
+|---|---:|---|
+| `hymn`, `hymn_de`, `hymn_it`, `hymn_nl` | 456 each | `hymn_no`, `meter` (as printed), `meter_id`, `author_id` |
+| `hymn_line`, `hymn_line_de`, `hymn_line_it`, `hymn_line_nl` | 8,613 / 8,712 / 8,684 / 8,630 | `hymn_no`, `vers_no`, `line_no`, `line_text` |
+| `authors` | 213 | `id`, `fullname`, `surname`, `firstnames`, `author_life`, `bio_url` |
+| `hymn_meter` | 178 | `id`, `meter`, `rhythm`, `chorus`, `disp_order` |
+| `hymn_categories` | 544 | `hymn_no`, `category_id` |
+| `hymn_scheme_categories` | 14 | `id`, `code`, `name`, `scheme_id`, `disp_order` |
+| `hymn_schemes` | 2 | `id`, `code`, `name` |
 
-A new language must use the same `hymn_no` values as English, `author_id`
-from English, and a `meter_id` that exists in `hymn_meter` (add rows there
-only via a fresh full export).
+English tables have no ending; the others end in the language code. Verses and lines are numbered from 1. Translations sometimes join or divide verses, so verse 3 in one language is not always verse 3 in another.
 
-## Known data issues
+## Where the text came from
 
-As of this export (October 2026):
+It was exported on 25 December 2026 from the goodteaching.org database. The database copy of 5 November 2026, the earlier `hymns.json` and a sample of 16 pages on the live site all agreed. The wording is the database's, apart from the points below.
 
-- **Dutch hymn 169** has lines in `hymn_line_nl` but no row in `hymn_nl`.
-  Fall back to English `meter`/`author_id`, or skip the hymn.
-- **Single-verse hymns are numbered inconsistently.** English uses verse 1.
-  German uses verse `0` for hymns 7, 8, 10, 17, 60, 73, 218, 260, 310, 319.
-  Dutch stores some under a later verse with lines not starting at 1
-  (e.g. hymn 17 is verse 2, lines 5–12; also 60, 73, 91, 218). Renumber
-  verses and lines from 1 for display.
-- **Verse gaps:** German hymn 59 has no verse 3; Italian 113 has verses 1 and
-  3 only, 116 has no verse 4.
-- **Verse counts differ** from English in some translations (10 German,
-  49 Italian, 7 Dutch hymns) — translations sometimes omit or split verses.
-  This is not necessarily an error, but don't align verses across languages
-  by number.
-- **Italian hymn 285, line 1** contains a Cyrillic `Ї` (U+0407) in
-  `GLORЇOSO`; it should be `Ï`.
-- `hymn_line` (English) hymn 127 is stored in reverse order — harmless if
-  you sort as described.
-- 3 metres in `hymn_meter` are not used by any hymn.
+- **Verse numbers** start at 1 everywhere. Nine German and seven Dutch hymns of one verse had other numbers.
+- **Verses that had run together** are separate again: German 59 and 87; Italian 43, 70, 85, 95, 113, 116 and 161; Dutch 54, 55, 56, 159 and 208. In Italian 94, the last line of verse 3 had slipped into verse 4. The Italian ones were checked against scans of the printed book.
+- **German 310**: the instruction about the melody is a `# note:`, no longer a verse 0.
+- **Dutch 169** had no metre or author. It has the author and metre of the English hymn.
+- **Italian 285**: a Cyrillic letter in `GLORÏOSO` is replaced.
+- **Double spaces** are single, in 13 hymns. Stray spaces are gone from five metres and one author's dates.
+- Two metres that nothing used (ids 102 and 121, doubles of 53 and 36) are left out.
+
+Misprints that were already in the database are still there, such as `bene?n` for `beneên` in the Dutch. The build lists many of them as warnings.

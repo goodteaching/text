@@ -77,7 +77,7 @@ Full documentation: /rool-drive/Good Teaching/Docs/ (GoodTeaching.md build+check
 
 TOOLS:
 python3 /rool-drive/bible/expand.py --trans Darby "@John 3: 16"   (also --json, --dir; KJV default)
-python3 /rool-drive/hymns/hymns.py --hymn 272                      (also --scan; verse 0 is the chorus)
+python3 /rool-drive/hymns/hymns.py --hymn 272                      (also --scan)
 Refresh from repo: python3 "/rool-drive/Good Teaching/refresh.py"  (--check to preview; manifest.json tracks blobs). Re-run the section-5 checks after any refresh.
 
 READING THE TEXTS: index.json line is 1-based and points at the title, so sed -n '3,40p' file reads from the title. Find an article by index, not by grepping titles (they recur across volumes).
