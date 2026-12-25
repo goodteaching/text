@@ -346,8 +346,7 @@ inside or right after the quotation it supports:
 
     "Love so amazing, so divine, <br>Demands my soul, my life, my all".  (`272:4)
 
-The number is the hymn number in `hymn_no`; the verse is `vers_no` (0 marks a
-chorus in some German hymns). 541 references appear across the 389 ministry
+The number is the hymn number in `hymn_no`; the verse is `vers_no`. 541 references appear across the 389 ministry
 files; 534 resolve. Seven point at hymn numbers above 456 (464, 472, 474, 475, 479,
 487) — hymns not in this collection, so they stay unresolved.
 

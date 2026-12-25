@@ -111,6 +111,8 @@ def listing(commit):
         if item["type"] != "blob":
             continue
         p = item["path"]
+        if p.startswith("hymns/") and p.endswith((".txt", ".csv")):
+            continue              # what hymns.json is made from; not needed here
         for prefix, folder in DIRS:
             if p.startswith(prefix + "/"):
                 out[folder + "/" + p[len(prefix) + 1:]] = item["sha"]
