@@ -165,7 +165,7 @@ def main():
     removed = sorted(p for p in previous if p not in current)
     todo = new + changed
 
-    if args.check or not todo:
+    if args.check or not (todo or removed):
         summarise(new, changed, removed, len(current) - len(todo), args.check)
         if args.check:
             house_rules_notice(todo, previous, check_only=True)
