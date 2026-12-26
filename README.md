@@ -1,6 +1,6 @@
 # text
 
-The Good Teaching texts, in plain files that can be read, searched and corrected. This repository is public, and it replaces the text folders of [goodteaching/ministry](https://github.com/goodteaching/ministry). Until the switch is announced, `ministry` is still the one that Rool machines refresh from.
+The Good Teaching texts, in plain files that can be read, searched and corrected. This repository is public, and it replaces the text folders of [goodteaching/ministry](https://github.com/goodteaching/ministry). `ministry` is no longer updated: a Rool machine that still refreshes from it has to be moved to this one.
 
 | Folder | What belongs there | Edited by hand? |
 |---|---|---|
