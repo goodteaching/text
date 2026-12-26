@@ -15,8 +15,8 @@ def resolve_data_dir(explicit, rel, marker):
     """Find the folder holding `marker` (e.g. KJV.json).
 
     Tries the conventional subfolder, then text/<subfolder>, then dev/text/...,
-    then the folder itself, walking up from this script.  Works for the
-    repository (dev/text/bible) and for a flat Rool drive (bible/)."""
+    then the folder itself, walking up from this script.  The
+    repository and a Rool drive both keep them in bible/."""
     if explicit:
         return pathlib.Path(explicit)
     rel = pathlib.Path(rel)
@@ -59,7 +59,7 @@ def load_books(trans, directory):
     path = directory / f"{trans}.json"
     if not path.exists():
         sys.exit(f"missing {path}")
-    data = json.loads(path.read_text())["books"]
+    data = json.loads(path.read_text(encoding="utf-8"))["books"]
     if BOOKS is None:
         BOOKS = list(data)
     idx = {normalise(b): b for b in data}

@@ -7,9 +7,9 @@ tool that turns the library's citation style into verses.
 
 | File | Contents |
 |---|---|
-| `text/bible/KJV.json` | KJV, 66 books, 1,189 chapters, 31,102 verses |
-| `text/bible/Darby.json` | J. N. Darby, *The Holy Scriptures* (1889), same structure, 31,102 verses |
-| `rool/instructions/scripts/expand.py` | citation expander, stdlib only |
+| `bible/KJV.json` | KJV, 66 books, 1,189 chapters, 31,102 verses |
+| `bible/Darby.json` | J. N. Darby, *The Holy Scriptures* (1889), same structure, 31,102 verses |
+| `bible/expand.py` | citation expander, stdlib only |
 
 Both were taken from the `scrollmapper/bible_databases` project (public domain)
 and keep its shape:
@@ -53,25 +53,24 @@ An unresolvable reference prints nothing rather than a guess.
 
 ```bash
 # one reference
-python3 rool/instructions/scripts/expand.py "@1 Peter 1: 13 - 2: 10" --trans Darby
+python3 bible/expand.py "@1 Peter 1: 13 - 2: 10" --trans Darby
 
 # structured output, for scripting
-python3 rool/instructions/scripts/expand.py --json "@Jude 3,4"
+python3 bible/expand.py --json "@Jude 3,4"
 
 # point at a different Bible folder
-python3 rool/instructions/scripts/expand.py --dir text/bible "@Psalm 23"
+python3 bible/expand.py --dir bible "@Psalm 23"
 ```
 
-The script finds `text/bible` by itself, whether it is run from the repository
-root, from `rool/instructions`, or from anywhere else.
+The script finds `bible/` by itself, wherever it is run from.
 
 ## What to expect
 
-Across the 388 ministry files there are 9,169 `@` citation lines. Of these
-**9,128 resolve**, producing 199,226 verses in the KJV. The forty-one that do not are
+Across the 389 ministry files there are 9,236 `@` citation lines. Of these
+**9,196 resolve**, producing 201,254 verses in the KJV. The forty that do not are
 either prose that happens to begin with `@` or genuine misprints (for example
 `@2 Cor 2:20-22`, where 2 Corinthians has thirteen chapters and no verses 20–22
-in chapter 2). Those forty-one should be reported with their article file, never
+in chapter 2). Those forty should be reported with their article file, never
 silently dropped.
 
 ## Notes on use

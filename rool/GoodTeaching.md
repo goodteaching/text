@@ -9,14 +9,14 @@ what has actually changed.
 One prompt builds it:
 
 > **Build the Good Teaching library from**
-> `https://raw.githubusercontent.com/goodteaching/ministry/main/dev/rool/instructions/GoodTeaching.md`
+> `https://raw.githubusercontent.com/goodteaching/text/main/rool/GoodTeaching.md`
 
 And one command keeps it current:
 
 > **Refresh from repo**
 
 (The file in GitHub's web view is at
-`https://github.com/goodteaching/ministry/tree/main/dev/rool/instructions/GoodTeaching.md`.
+`https://github.com/goodteaching/text/blob/main/rool/GoodTeaching.md`.
 Use the `raw.githubusercontent.com` address above when a machine is fetching it;
 the `github.com` address is the one to read in a browser.)
 
@@ -24,18 +24,19 @@ the `github.com` address is the one to read in a browser.)
 
 ## 1. What gets built
 
-Four data sets, from the `dev/text/` folders of the repository.
+Five data sets, from the folders of the same names in the repository.
 
 | Folder | Contents | Files | Size |
 |---|---|---|---|
-| `ministry/` | 390 volumes of ministry text, 13,662 articles, `index.json`, `authors.json`, `jt_initials.json` | 390 `.txt` + indexes | ~219 MB |
-| `magazines/` | every issue of *A Word in its Season* and *Notes of Ministry*, one new issue of each a month (1,296 in December 2026; a refresh prints the current count) | one `.json` per issue | ~75 MB |
+| `ministry/` | 389 volumes of ministry text, 13,659 articles, `index.json`, `authors.json` | 389 `.txt` + indexes | ~218 MB |
+| `magazines/` | every issue of *A Word in its Season* and *Notes of Ministry*, one new issue of each a month (1,297 in December 2026; a refresh prints the current count) | one `.json` per issue | ~75 MB |
 | `bible/` | KJV and Darby verse text, with `expand.py` | 2 JSON + 2 folders | ~22 MB |
 | `hymns/` | 456 hymns in EN/DE/IT/NL, index, `hymns.py` | 2 files + 1 index | ~3 MB |
+| `initials/` | who the speakers' initials stand for, one file per servant (`jt.json` so far) | 1 JSON | ~2 MB |
 
 On the machine these live at `/rool-drive/ministry`, `/rool-drive/magazines`,
-`/rool-drive/bible`, `/rool-drive/hymns`. The scripts find their data by folder
-name, so either layout works. The installer keeps its own state in
+`/rool-drive/bible`, `/rool-drive/hymns`, `/rool-drive/initials`. The scripts find
+their data by folder name. The installer keeps its own state in
 `/rool-drive/Good Teaching/`.
 
 ## 2. Build
@@ -43,7 +44,7 @@ name, so either layout works. The installer keeps its own state in
 Two commands.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/goodteaching/ministry/main/dev/rool/instructions/scripts/refresh.py -o /tmp/refresh.py
+curl -fsSL https://raw.githubusercontent.com/goodteaching/text/main/rool/tools/refresh.py -o /tmp/refresh.py
 python3 /tmp/refresh.py
 ```
 
@@ -59,7 +60,7 @@ December 2026 cannot update itself; replace it once by hand with the two
 commands above.)
 
 The refresh also mirrors the instruction documents into
-`/rool-drive/Good Teaching/Docs/` and every prompt in `prompts/` into
+`/rool-drive/Good Teaching/Docs/` and every prompt in `rool/prompts/` into
 `/rool-drive/Good Teaching/Prompts/`.
 
 **Then set up the machine's memory.** The data alone is not the library: four
@@ -123,13 +124,15 @@ the refresh will say so.
 ## 4. What to read next
 
 `GoodTeaching.md` is the build. The detail for each folder sits beside it; read
-the one that matches the work in hand. Paths are relative to `dev/rool/instructions/`.
+the one that matches the work in hand. On an installed machine they are all in
+`/rool-drive/Good Teaching/Docs/`; in the repository they are in `rool/docs/`.
 
 | Document | Read it for |
 |---|---|
-| `Scripture Text.md` | `bible/` — the KJV and Darby files, the `@` citation syntax, and every flag of `expand.py` |
-| `Ministry Texts.md` | `ministry/` — file structure, article headings, page numbers, `index.json`, `jt_initials.json`, volume initials |
-| `Hymns.md` | `hymns/` — the 13 tables in `hymns.json`, hymn citation syntax, and every flag of `hymns.py` |
+| `bible.md` | `bible/` — the KJV and Darby files, the `@` citation syntax, and every flag of `expand.py` |
+| `ministry.md` | `ministry/` — file structure, article headings, page numbers, `index.json` |
+| `initials.md` | `initials/` — how to find a speaker's name from his initials |
+| `hymns.md` | `hymns/` — the 13 tables in `hymns.json`, hymn citation syntax, and every flag of `hymns.py` |
 | `magazines.md` | `magazines/` — the schema of the issue files. Written by the repository owner; not reproduced here |
 | `prompts/` | Stand-alone prompts that rebuild each data set on a machine that has none of these files |
 | `README.md` | The index of the above |
@@ -139,10 +142,10 @@ the one that matches the work in hand. Paths are relative to `dev/rool/instructi
 The installer runs these itself at the end of a build. They can be run by hand:
 
 ```bash
-find /rool-drive/ministry -name '*.txt' | wc -l                        # 390
-jq '[.[] | .articles | length] | add' /rool-drive/ministry/index.json  # 13662
-jq 'length' /rool-drive/ministry/index.json                            # 390
-jq '.sheets.entries | length' /rool-drive/ministry/jt_initials.json    # 8969
+find /rool-drive/ministry -name '*.txt' | wc -l                        # 389
+jq '[.[] | .articles | length] | add' /rool-drive/ministry/index.json  # 13659
+jq 'length' /rool-drive/ministry/index.json                            # 389
+jq '.entries | length' /rool-drive/initials/jt.json                    # 8969
 ls /rool-drive/magazines/*/*.json | wc -l                              # grows monthly; see below
 python3 /rool-drive/hymns/hymns.py --hymn 272                          # When I survey
 python3 /rool-drive/bible/expand.py --trans Darby "@John 3: 16"        # For God so loved
@@ -153,7 +156,7 @@ compare them with fixed numbers; it checks that `index.json` and the text files
 agree, and prints the totals. Two particular cases:
 
 - **a text file not in `index.json`** — text has been added and `index.json`
-  needs regenerating in the repository (`rool/instructions/scripts/build_index.py`),
+  needs regenerating in the repository (it is `index/ministry.json` there),
   otherwise the new articles are unreachable through the index. Once it is
   regenerated, update the ministry figures in this file.
 - **the magazine count has risen** — a new issue has been added each month;
@@ -187,8 +190,8 @@ refresh says so and the memory copy is replaced from it (section 3).
   rule follows the source, not the person.
 - **Initials in dialogue are rendered without dots and in bold**: **JT**: …
 - **Identify a speaker by volume, then initial.** The volume is the number in the
-  filename (`jt27` is Volume 27); look that volume up in `jt_initials.json` and
-  match the initials to get the name and locality. `jt_initials.json` is the
+  filename (`jt27` is Volume 27); look that volume up in `initials/jt.json` and
+  match the initials to get the name and locality. `initials/jt.json` is the
   initials index for the JT volumes and applies only to `jt/` — for any other
   folder, the speaker is the writer whose folder the file sits in.
 - **Do not blend traditions.** Note the stream a source speaks from; where
@@ -211,8 +214,8 @@ Not faults, and not to be "fixed":
 - **Hymn references** are written with a backtick, number, colon, verse and a
   closing bracket: `` `272:4) ``. Verse 0 is the chorus. Seven references point
   above hymn 456 and cannot resolve; say they are outside the collection.
-- **`@` lines** are the Scriptures read under an article title. 9,128 of 9,169
-  resolve. The forty-one that do not are prose that happens to begin with `@`, or
+- **`@` lines** are the Scriptures read under an article title. 9,196 of 9,236
+  resolve. The forty that do not are prose that happens to begin with `@`, or
   genuine misprints such as `@2 Cor 2:20-22` — 2 Corinthians has thirteen
   chapters. Report them with the file; do not invent a reference.
 - **The article header volume is not the JT initials volume.** `jt27` may show
@@ -224,7 +227,7 @@ Not faults, and not to be "fixed":
 | Symptom | Cause | Remedy |
 |---|---|---|
 | `could not read the repository listing` | no network, or the branch name is wrong | check the branch; retry |
-| `HTTP Error 404` on a `.py` file | that branch does not carry the scripts yet | copy the tool from `dev/rool/instructions/scripts/` by hand |
+| `HTTP Error 404` on a `.py` file | that branch does not carry the scripts yet | copy the tool from `rool/tools/` by hand |
 | `HTTP Error 403` after many runs | GitHub's unauthenticated limit of 60 listing requests an hour | wait an hour; normal refreshes use two |
 | Downloads stall | connection dropped | run again; nothing partial was kept |
 | Checks report a count mismatch | the repository changed | see section 5, then correct the total in this file |
@@ -232,7 +235,7 @@ Not faults, and not to be "fixed":
 
 ## 9. A different repository or branch
 
-The defaults are `goodteaching/ministry` and `main`. Pass `--branch` for a branch, and
+The defaults are `goodteaching/text` and `main`. Pass `--branch` for a branch, and
 for a fork edit `REPO` at the top of `refresh.py`. Nothing else in the script is
 repository-specific: the folder table `DIRS` and the tool table `FILES` are the
 only places the layout appears.

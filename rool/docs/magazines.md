@@ -3,7 +3,7 @@
 These instructions tell you how to use the magazine collection: what it holds,
 how the files are laid out, and how to find, read and cite what is in them.
 The full description of the file format is in
-`dev/text/magazines/README.md`. This file covers how to use it.
+`magazines/README.md`. This file covers how to use it.
 
 ## What the collection is
 
@@ -28,9 +28,9 @@ issue, the article and the error so it can be corrected at source.
 ## Where the files are
 
 ```
-dev/text/magazines/awiis/awiis1-NNN.json   AWIIS 1st Series, issue NNN
-dev/text/magazines/awiis/awiis2-NNN.json   AWIIS 2nd Series, issue NNN
-dev/text/magazines/nom/nom-NNN.json        Notes of Ministry, issue NNN
+magazines/awiis/awiis1-NNN.json   AWIIS 1st Series, issue NNN
+magazines/awiis/awiis2-NNN.json   AWIIS 2nd Series, issue NNN
+magazines/nom/nom-NNN.json        Notes of Ministry, issue NNN
 ```
 
 `NNN` is the issue number padded to three digits (`awiis2-059.json` is

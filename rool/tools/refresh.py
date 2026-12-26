@@ -27,7 +27,7 @@ Stdlib only. Python 3.8 or later.
 """
 import argparse, concurrent.futures as cf, json, os, sys, time, urllib.parse, urllib.request
 
-REPO = "goodteaching/ministry"
+REPO = "goodteaching/text"
 API = "https://api.github.com/repos/{repo}/git/trees/{commit}?recursive=1"
 HEAD = "https://api.github.com/repos/{repo}/commits/{branch}"
 # fetched by commit, not branch name: raw.githubusercontent.com caches a branch
@@ -38,27 +38,30 @@ UA = {"User-Agent": "good-teaching-refresh/1.0"}
 
 # repository folder -> folder under --dest
 DIRS = [
-    ("dev/text/ministry", "ministry"),
-    ("dev/text/hymns", "hymns"),
-    ("dev/text/bible", "bible"),
-    ("dev/text/magazines", "magazines"),
+    ("ministry", "ministry"),
+    ("hymns", "hymns"),
+    ("bible", "bible"),
+    ("magazines", "magazines"),
+    ("initials", "initials"),
     # every prompt: the whole-machine build prompt, the text pasted into the Rool
     # app's settings, and the stand-alone prompts for each data set
-    ("dev/rool/instructions/prompts", "Good Teaching/Prompts"),
+    ("rool/prompts", "Good Teaching/Prompts"),
+    # the instruction documents, mirrored so the machine reads the current wording
+    ("rool/docs", "Good Teaching/Docs"),
 ]
 
 # repository file -> destination path relative to --dest
 FILES = [
-    ("dev/rool/instructions/scripts/expand.py", "bible/expand.py"),
-    ("dev/rool/instructions/scripts/hymns.py", "hymns/hymns.py"),
-] + [
-    # the instruction documents, mirrored so the machine reads the current wording
-    ("dev/rool/instructions/" + name, "Good Teaching/Docs/" + name)
-    for name in ("GoodTeaching.md", "README.md", "Scripture Text.md",
-                 "Ministry Texts.md", "Hymns.md", "magazines.md")
-] + [
+    ("rool/tools/expand.py", "bible/expand.py"),
+    ("rool/tools/hymns.py", "hymns/hymns.py"),
+    # the indexes sit together in the repository, but beside their texts here
+    ("index/ministry.json", "ministry/index.json"),
+    ("index/ministry.md", "ministry/Index.md"),
+    ("index/hymns.md", "hymns/Hymns Index.md"),
+    ("rool/GoodTeaching.md", "Good Teaching/Docs/GoodTeaching.md"),
+    ("rool/README.md", "Good Teaching/Docs/README.md"),
     # this script, so the durable copy never goes stale (see self_update)
-    ("dev/rool/instructions/scripts/refresh.py", "Good Teaching/refresh.py"),
+    ("rool/tools/refresh.py", "Good Teaching/refresh.py"),
 ]
 
 SELF = "Good Teaching/refresh.py"
@@ -108,6 +111,8 @@ def listing(commit):
         if item["type"] != "blob":
             continue
         p = item["path"]
+        if p.startswith("hymns/") and p.endswith((".txt", ".csv")):
+            continue              # what hymns.json is made from; not needed here
         for prefix, folder in DIRS:
             if p.startswith(prefix + "/"):
                 out[folder + "/" + p[len(prefix) + 1:]] = item["sha"]
@@ -142,7 +147,7 @@ def main():
 
     previous = {}
     if os.path.exists(state_path):
-        with open(state_path) as f:
+        with open(state_path, encoding="utf-8") as f:
             previous = json.load(f).get("files", {})
 
     try:
@@ -160,7 +165,7 @@ def main():
     removed = sorted(p for p in previous if p not in current)
     todo = new + changed
 
-    if args.check or not todo:
+    if args.check or not (todo or removed):
         summarise(new, changed, removed, len(current) - len(todo), args.check)
         if args.check:
             house_rules_notice(todo, previous, check_only=True)
@@ -201,7 +206,7 @@ def main():
         current.pop(rel, None)
     manifest = {"repo": REPO, "branch": args.branch, "files": current,
                 "updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    with open(state_path, "w") as f:
+    with open(state_path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=1, sort_keys=True)
 
     if not args.quiet:
@@ -230,7 +235,7 @@ def main():
 
 def source_path(rel):
     for src, d in FILES:          # exact files first: bible/expand.py is not
-        if d == rel:              # dev/text/bible/expand.py
+        if d == rel:              # in the repository's bible/ folder
             return src
     for prefix, folder in DIRS:
         if rel.startswith(folder + "/"):
@@ -347,7 +352,7 @@ def checks(dest):
     ok = True
     idx = os.path.join(dest, "ministry", "index.json")
     if os.path.exists(idx):
-        with open(idx) as f:
+        with open(idx, encoding="utf-8") as f:
             index = json.load(f)
         vols = len(index)
         arts = sum(len(v.get("articles", [])) for v in index.values())
@@ -367,6 +372,10 @@ def checks(dest):
             print(f"    ! {len(missing)} volume(s) in index.json have no text file "
                   f"(e.g. {missing[0]})")
             ok = False
+    ini = os.path.join(dest, "initials", "jt.json")
+    if os.path.exists(ini):
+        with open(ini, encoding="utf-8") as f:
+            print(f"  initials: {len(json.load(f)['entries'])} entries for jt")
     mags = os.path.join(dest, "magazines")
     if os.path.isdir(mags):
         counts = {d: sum(1 for f in os.listdir(os.path.join(mags, d)) if f.endswith(".json"))

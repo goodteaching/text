@@ -12,18 +12,28 @@ repository, the checks to run and the counts to expect.
 | Document | Source | Files |
 |---|---|---|
 | `GoodTeaching.md` | The build and refresh: install, layout, checks, counts, rules, known quirks | all of the below |
-| `Scripture Text.md` | KJV and Darby verse text, and the citation expander | `text/bible/KJV.json`, `Darby.json`, `scripts/expand.py` |
-| `Hymns.md` | 456 hymns in four languages, and hymn citation lookup | `text/hymns/hymns.json`, `scripts/hymns.py` |
-| `Ministry Texts.md` | 390 files, 13,662 articles, the indexes, the JT initials index | `text/ministry/` |
-| `magazines.md` | The magazine source — the repository owner's own document | `text/magazines/` |
+| `docs/bible.md` | KJV and Darby verse text, and the citation expander | `bible/KJV.json`, `Darby.json`, `expand.py` |
+| `docs/hymns.md` | 456 hymns in four languages, and hymn citation lookup | `hymns/hymns.json`, `hymns.py` |
+| `docs/ministry.md` | 389 files, 13,659 articles, and their index | `ministry/` |
+| `docs/initials.md` | Who the speakers' initials stand for | `initials/` |
+| `docs/magazines.md` | The magazine source — the repository owner's own document | `magazines/` |
 
-All paths in these documents are relative to `dev/` in this repository. On an
-installed machine the folders are `ministry/`, `bible/`, `hymns/`, `magazines/`.
+Paths in these documents are as they are on an installed machine, relative to
+`/rool-drive`. The repository has the same folders, except for these:
+
+| In the repository | On an installed machine |
+|---|---|
+| `index/ministry.json`, `index/ministry.md` | `ministry/index.json`, `ministry/Index.md` |
+| `index/hymns.md` | `hymns/Hymns Index.md` |
+| `rool/tools/expand.py`, `rool/tools/hymns.py` | `bible/expand.py`, `hymns/hymns.py` |
+| `rool/tools/refresh.py` | `Good Teaching/refresh.py` |
+| `rool/GoodTeaching.md`, `rool/README.md`, `rool/docs/` | `Good Teaching/Docs/` |
+| `rool/prompts/` | `Good Teaching/Prompts/` |
 
 `magazines.md` is written and maintained by the repository owner; it is the model
-the other three documents follow. It is not reproduced here.
+the other documents follow.
 
-`scripts/` holds the two lookup tools and the installer: `expand.py`,
+`tools/` holds the two lookup tools and the installer: `expand.py`,
 `hymns.py` and `refresh.py`.
 
 `prompts/` holds the same knowledge in a different shape: self-contained prompts
@@ -48,6 +58,6 @@ for handing to people, not for reference.
   surname as the magazine gives him — Alan Munro, Richard Brown — without an
   honorific. The rule follows the source, not the person.
 - **Keep the totals honest.** Every document here states expected counts
-  (13,662 articles; 9,128 of 9,169 `@` citation lines resolving; 505 of 512
+  (13,659 articles; 9,196 of 9,236 `@` citation lines resolving; 534 of 541
   hymn references resolving). If a rebuild gives different numbers, something
   has changed and it should be investigated, not absorbed.

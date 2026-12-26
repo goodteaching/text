@@ -3,13 +3,13 @@ Set up searchable hymns on this machine.
 What to do, in order:
 
 1. Create `/rool-drive/hymns/` and download the two source files into it:
-   https://raw.githubusercontent.com/goodteaching/ministry/main/dev/text/hymns/hymns.json
-   https://raw.githubusercontent.com/goodteaching/ministry/main/dev/text/hymns/README.md
+   https://raw.githubusercontent.com/goodteaching/text/main/hymns/hymns.json
+   https://raw.githubusercontent.com/goodteaching/text/main/hymns/README.md
    (3.4 MB JSON: 456 hymns, full text in English, German, Italian and Dutch,
    ~8600 lines per language. Tables: hymn, hymn_line, hymn_de, hymn_line_de,
    hymn_it, hymn_line_it, hymn_nl, hymn_line_nl, authors, hymn_meter,
    hymn_schemes, hymn_scheme_categories. If raw.githubusercontent.com is
-   blocked, read the files from https://github.com/goodteaching/ministry/tree/main/dev/text/hymns)
+   blocked, read the files from https://github.com/goodteaching/text/tree/main/hymns)
 
 2. Write the complete script below to `/rool-drive/hymns/hymns.py`, exactly as
    given (everything between the BEGIN/END markers, markers excluded), then
@@ -67,8 +67,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 def resolve_data_dir(explicit):
     """Find hymns.json: beside this script, in hymns/, text/hymns/, or up the tree.
 
-    Handles both layouts: the repository (dev/text/hymns/hymns.json) and a
-    flat Rool drive (/rool-drive/hymns/hymns.json)."""
+    The repository and a Rool drive both keep it at hymns/hymns.json."""
     if explicit:
         return pathlib.Path(explicit)
     rel = (pathlib.Path("hymns"), pathlib.Path("text") / "hymns",
@@ -338,7 +337,7 @@ if __name__ == "__main__":
 
 456 hymns (English text) with German, Italian and Dutch translations, from
 `hymns.json` — the hymn tables of the ministry database. Source:
-github.com/goodteaching/ministry `dev/text/hymns`.
+github.com/goodteaching/text `hymns/`.
 
 ## Reference syntax
 
@@ -347,9 +346,8 @@ inside or right after the quotation it supports:
 
     "Love so amazing, so divine, <br>Demands my soul, my life, my all".  (`272:4)
 
-The number is the hymn number in `hymn_no`; the verse is `vers_no` (0 marks a
-chorus in some German hymns). 512 references appear across the 386 ministry
-files; 505 resolve. Seven point at hymn numbers above 456 (464, 474, 475, 479,
+The number is the hymn number in `hymn_no`; the verse is `vers_no`. 541 references appear across the 389 ministry
+files; 534 resolve. Seven point at hymn numbers above 456 (464, 472, 474, 475, 479,
 487) — hymns not in this collection, so they stay unresolved.
 
 ## Tools

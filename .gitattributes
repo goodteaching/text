@@ -1,0 +1,11 @@
+# keep every file exactly as committed: no line-ending changes on any machine
+* -text
+
+# made by scripts
+index/*.json      linguist-generated
+index/*.md        linguist-generated
+initials/*.json   linguist-generated
+magazines/**/*.json linguist-generated
+magazines/EXCEPTIONS.md linguist-generated
+hymns/hymns.json  linguist-generated
+index/README.md   -linguist-generated

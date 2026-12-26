@@ -1,19 +1,18 @@
 # Ministry Texts
 
-390 text files, one per volume, holding 13,662 articles by the Brethren teachers,
-with three indexes that make them searchable.
+389 text files, one per volume, holding 13,659 articles by the Brethren teachers,
+with indexes that make them searchable.
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `text/ministry/<initials>/<initials><n>.txt` | the text, 15 writer folders |
-| `text/ministry/index.json` | article index: 390 volumes, 13,662 articles (2.1 MB) |
-| `text/ministry/Index.md` | the same, readable, grouped by writer |
-| `text/ministry/authors.json` | writer folder → name: `{"smc": {"name": "S. McCallum", "fullname": "Stanley McCallum"}, ...}` |
-| `text/ministry/volume_titles.json` | fallback titles, from the goodteaching database, for volumes with no `{#...}` line |
-| `text/ministry/jt_initials.json` | the JT initials index: 8,969 entries, volumes 1–100 |
-| `text/ministry/JT Initials Index Entries.xlsx` | the source spreadsheet for the above |
+| `ministry/<initials>/<initials><n>.txt` | the text, 15 writer folders |
+| `ministry/index.json` | article index: 389 volumes, 13,659 articles (2.1 MB) |
+| `ministry/Index.md` | the same, readable, grouped by writer |
+| `ministry/authors.json` | writer folder → name: `{"smc": {"name": "S. McCallum", "fullname": "Stanley McCallum"}, ...}` |
+| `ministry/volume_titles.json` | fallback titles, from the goodteaching database, for volumes with no `{#...}` line |
+| `initials/jt.json` | the JT initials index: 8,969 entries, volumes 1–100 (see `initials.md`) |
 
 Folders: `ajg cac chm fer grc gvw jbs jdg jgb jnd jr jt smc wj wjh`.
 
@@ -21,7 +20,7 @@ Folders: `ajg cac chm fer grc gvw jbs jdg jgb jnd jr jt smc wj wjh`.
 short name used in `Index.md` and `index.json` and the full name. `jt` is
 James Taylor, Senior.
 
-`jt_initials.json` is the initials index for the JT volumes and applies only
+`initials/jt.json` is the initials index for the JT volumes and applies only
 to `jt/` — for any other folder, the speaker is the writer whose folder the
 file sits in.
 
@@ -42,8 +41,7 @@ skipped (vol. 1 p. 86; vol. 2 pp. 127, 212).
 
 ## Text format
 
-The full specification is the format section of `text/ministry/README.md` in the
-original source repository; the essentials:
+The full specification is `ministry/README.md`; the essentials:
 
 - `{1}` `{2}` — page numbers, on the line *before* the page's first line
 - `{#Volume 1 - An Outline of Genesis}` — volume title
@@ -52,7 +50,7 @@ original source repository; the essentials:
   once any `<sup>...</sup>` is removed. A line starting `%` is a sub-title, not a title
 - **Scriptures**: the line immediately after a title, `@`-prefixed, `;`-separated
 - `*italics*`; `~` is a possessive apostrophe
-- `` ` `` introduces a hymn reference (see `Hymns.md`)
+- `` ` `` introduces a hymn reference (see `hymns.md`)
 - `¦` or `<sup>` introduces a footnote
 - `{` `}` and page numbers are structural, never part of the prose
 
@@ -84,57 +82,44 @@ grepping titles, which recur across volumes.
 `pages` is the highest page number in the file. `volume_title_source:
 "database"` marks a title taken from `volume_titles.json`.
 
-`index.json` and `Index.md` are generated: after changing any text file, or
-`authors.json`, run `python3 rool/instructions/scripts/build_index.py`
-(`--check` reports what would change without writing). It applies the same
-rules as the goodteaching parser (`software/MseBuilder`).
+`index.json` and `Index.md` are generated, and are never edited by hand. They
+have to be rebuilt in the repository after any text file, or `authors.json`,
+changes. The build applies the same rules as the goodteaching.org parser.
 
-## `jt_initials.json`
+## Speakers' initials
 
-`{"source": …, "sheets": {"entries": [...], "volumes": [...], "legend": [...]}}`.
-Each entry: `index_page`, `volume`, `initials`, `name`, `locality`,
-`page_numbers`, `notes`. Blanks are `null`.
-
-How to use it (for `jt/` only):
-
-- The volume number is the number in the **filename**: `jt27` is Volume 27.
-  Look up Volume 27 in the index and match the speaker's initials to get the
-  name and locality.
-- In quoted dialogue, print initials **without dots and in bold** — `**JT**` —
-  not `J.T.`.
-- A clerk's initials may differ from a writer's folder: `WB-s` and `WB` are
-  different entries. Match the full string.
+See `initials.md`: `initials/jt.json` names the speakers in the `jt/` volumes.
 
 ## Counts to check against
 
 | Measure | Expected |
 |---|---|
-| text files | 390 (one per volume) |
+| text files | 389 (one per volume) |
 | writer folders | 15 |
-| volumes in `index.json` | 390 |
-| articles | 13,662 |
-| `@` citation lines | 9,169 (9,128 resolving, 199,226 verses, measured with `expand.py` on 5 Nov 2026) |
-| hymn references | 512 (505 resolving) |
+| volumes in `index.json` | 389 |
+| articles | 13,659 |
+| `@` citation lines | 9,236 (9,196 resolving, 201,254 KJV verses, measured with `expand.py` on 25 Dec 2026) |
+| hymn references | 541 (534 resolving) |
 | JT initials entries | 8,969 |
-| JT initials (distinct) | 1,549 |
+| JT initials (distinct) | 1,547 |
 | JT initials volumes | 100 |
 
 ## Commands
 
 ```bash
 # every article by one writer, with page numbers
-jq -r '.[] | .articles[] | "\(.file):\(.line)\t\(.title)"' text/ministry/index.json \
+jq -r '.[] | .articles[] | "\(.file):\(.line)\t\(.title)"' ministry/index.json \
   | grep '^jt/'
 
 # find articles whose Scriptures read include a book
 jq -r '.[] | .articles[] | select(.scripture | test("Ephesians")) | "\(.title) — \(.file)"' \
-  text/ministry/index.json
+  ministry/index.json
 
 # jump to one article
-sed -n '3,40p' text/ministry/ajg/ajg1.txt
+sed -n '3,40p' ministry/ajg/ajg1.txt
 
 # every hymn reference in the corpus
-python3 rool/instructions/scripts/hymns.py --scan text/ministry/*/*.txt
+python3 hymns/hymns.py --scan ministry/*/*.txt
 ```
 
 ## Notes on use

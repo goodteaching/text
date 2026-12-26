@@ -22,8 +22,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 def resolve_data_dir(explicit):
     """Find hymns.json: beside this script, in hymns/, text/hymns/, or up the tree.
 
-    Handles both layouts: the repository (dev/text/hymns/hymns.json) and a
-    flat Rool drive (/rool-drive/hymns/hymns.json)."""
+    The repository and a Rool drive both keep it at hymns/hymns.json."""
     if explicit:
         return pathlib.Path(explicit)
     rel = (pathlib.Path("hymns"), pathlib.Path("text") / "hymns",
