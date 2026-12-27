@@ -33,17 +33,17 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 25 | Father, Thy name our souls would bless, | J. N. Darby | C.M. | Prayer Meeting |
 | 26 | Father, thy love our portion is, | J. N. Darby | C.M. | Service of God - Father |
 | 27 | O God, we rejoice in Thy greatness and might. | I. G. Prestidge | 11.11.11.11. | Prayer Meeting |
-| 28 | Hail! Thou once despised Jesus; | J. Bakewell | 8.7.8.7.8.7.8.7. | Ministry Meeting; Prayer Meeting |
+| 28 | Hail! Thou once despisèd Jesus; | J. Bakewell | 8.7.8.7.8.7.8.7. | Ministry Meeting; Prayer Meeting |
 | 29 | Jesus, our Lord, our all, | E. L. Bevir | 6.4.6.4.6.4.6.4. | Prayer Meeting |
 | 30 | Love's remembrance, Lord, Thou seekest | H. S. T. Bullock | 8.7.8.7. | Service of God - Lord Jesus - 1st Hymn |
 | 31 | A while, yes, a very short while now of waiting, | M. Cosido | 12.11.12.11. | Prayer Meeting |
-| 32 | O blessed holy One, | W. C. Booth | S.M. | Reading |
+| 32 | O blessèd holy One, | W. C. Booth | S.M. | Reading |
 | 33 | Come, Prince of Peace, for now | E. L. Bevir | 6.4.6.4.6.4.6.4. | Care Meeting; Prayer Meeting |
 | 34 | The Saviour, Jesus, who is He? | E. H. Chater | 8.8.8.8.8.8. | Gospel |
 | 35 | O God of love, how measureless | E. Rubie | C.M. | Service of God - Trinity; Service of God - God |
 | 36 | Hail to the Lord's Anointed, | J. Montgomery | 7.6.7.6.7.6.7.6. | Ministry Meeting; Reading; Care Meeting; Gospel |
 | 37 | "In Christ Jesus" - new creation, | J. Pellatt | 8.7.8.7. | Service of God - God |
-| 38 | Blessed God, above creation, | J. Watson | 8.7.8.7. | Service of God - God |
+| 38 | Blessèd God, above creation, | J. Watson | 8.7.8.7. | Service of God - God |
 | 39 | Lord Jesus, in Thee we're rejoicing, | A. J. Gardiner | 9.8.9.8. | Service of God - Lord Jesus - Worship |
 | 40 | "Look unto Me!" the Saviour cries; | J. G. Deck | 8.6.8.8.6.8.8. | Gospel |
 | 41 | Lord, together Thee recalling, | P. Ellis | 8.5.8.5.8.5.8.5. | Service of God - Lord Jesus - 1st Hymn |
@@ -69,12 +69,12 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 61 | O God, the great "I AM," we worship Thee | F. D. Waterfall | 10.10.10.10. | Service of God - God; Ministry Meeting; Reading; Gospel |
 | 62 | God of the universe, | A. P. Bodman | 6.4.6.4.6.6.6.4. | Service of God - God |
 | 63 | Our God and Father, Thee we bless, | E. C. Burr | 8.8.6.8.8.6. | Service of God - Father |
-| 64 | O bright and blessed scenes, | J. N. Darby | S.M. | Ministry Meeting; Reading |
+| 64 | O bright and blessèd scenes, | J. N. Darby | S.M. | Ministry Meeting; Reading |
 | 65 | Lord, as now Thy people gather, | A. E. West | 8.7.8.7. | Care Meeting |
 | 66 | O gracious God, Thy pleasure | Miss C. Thompson | 7.6.7.6.7.6.7.6. | Service of God - God |
 | 67 | We bless Thee, God and Father, | A. Carruthers | 7.6.7.6.7.6.7.6. | Service of God - Father; Prayer Meeting |
 | 68 | O Lord of glory, who couldst leave | E. L. Bevir | 8.8.8.8.8.8. | Service of God - Lord Jesus - 1st Hymn |
-| 69 | O blessed living Lord, | G. W. Fraser | S.M. | Ministry Meeting; Reading |
+| 69 | O blessèd living Lord, | G. W. Fraser | S.M. | Ministry Meeting; Reading |
 | 70 | Come! hear the gospel sound, | G. W. Fraser | 6.4.6.4.6.6.6.4. | Gospel |
 | 71 | Hark, the solemn strains uprising! | J. Revell | 8.7.8.7.8.7.8.7. |  |
 | 72 | Our God whom we have known, | J. N. Darby | S.M. | Service of God - God |
@@ -94,7 +94,7 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 86 | Through the love of God our Saviour, | Miss M. Bowly | 8.4.8.4.8.8.8.4. | Prayer Meeting; Gospel |
 | 87 | Father, Thy sovereign love has sought | J. N. Darby | L.M. | Reading; Prayer Meeting; Gospel |
 | 88 | Thou gav'st us Father, in Thy love, | J. N. Darby | L.M. | Service of God - Father |
-| 89 | O blessed Holy Spirit, | A. H. Griffiths | 7.6.7.6.7.6.7.6. | Service of God - Holy Spirit |
+| 89 | O blessèd Holy Spirit, | A. H. Griffiths | 7.6.7.6.7.6.7.6. | Service of God - Holy Spirit |
 | 90 | Our God and Father, we respond anew | A. Becker | 10.10.10.10. | Service of God - Father |
 | 91 | God the unchangeable, | A. P. Bodman | 6.4.6.4.6.6.6.4. | Service of God - God |
 | 92 | What raised the wondrous thought, | G. V. Wigram | S.M. | Service of God - God; Ministry Meeting; Reading |
@@ -105,7 +105,7 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 97 | O Holy Spirit of our God, | A. H. Griffiths | C.M. | Reading |
 | 98 | O God, our hearts are filled with joy, | J. W. Parry | L.M. | Service of God - God; Prayer Meeting |
 | 99 | Lord Jesus, Thou by whom the worlds were made, | Mrs. A. M. Hayward | 10.10.10.10. | Reading |
-| 100 | Holy, holy holy! Blessed God, we praise Thee; | J. H. Eames | 12.13.12.10. | Service of God - God |
+| 100 | Holy, holy holy! Blessèd God, we praise Thee; | J. H. Eames | 12.13.12.10. | Service of God - God |
 | 101 | Submitting to Thy will, | Mrs. K. G. Teiffel | S.M. | Ministry Meeting; Reading; Care Meeting |
 | 102 | To us Thou comest, faithful to Thy word; | F. H. Parrot | 10.10.10.10. | Service of God - Lord Jesus - Brethren |
 | 103 | We'll sing of the Shepherd that died, | T. Kelly | 8.8.8.8. | Reading; Gospel |
@@ -160,12 +160,12 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 152 | Thou, Lord, to death's domain | L. G. Milner | 6.4.6.4.6.6.6.4. | Service of God - Lord Jesus - Brethren |
 | 153 | The mighty God who dwelt in light | Unknown | C.M. | Gospel |
 | 154 | Come! - 'tis Jesus gently calling - | Miss A. S. Ormsby | 8.7.8.7.8.7.8.7. | Gospel |
-| 155 | What was it, blessed God, | Miss A. Taylor | 6.6.6.6.8.8. | Prayer Meeting |
-| 156 | Blessed Lord, our hallelujahs | H.D'A. Champney | 8.5.8.5.8.5.8.5. | Service of God - Lord Jesus - Worship |
+| 155 | What was it, blessèd God, | Miss A. Taylor | 6.6.6.6.8.8. | Prayer Meeting |
+| 156 | Blessèd Lord, our hallelujahs | H.D'A. Champney | 8.5.8.5.8.5.8.5. | Service of God - Lord Jesus - Worship |
 | 157 | We worship Thee, O God, | M. W. Biggs | 6.6.6.6.8.8. | Service of God - God |
 | 158 | Blest Spirit, Comforter divine, | P. Lyon | L.M. | Reading |
 | 159 | Lord Jesus, Thou hast drawn our hearts, | R. H. Grace | C.M. | Service of God - Lord Jesus - Marital |
-| 160 | O bright and blessed hope! | J. N. Darby | 6.4.6.4. | Prayer Meeting |
+| 160 | O bright and blessèd hope! | J. N. Darby | 6.4.6.4. | Prayer Meeting |
 | 161 | Son of God, with joy we view Thee | C. A. Coates | 8.7.8.7. | Service of God - Lord Jesus - Brethren; Reading |
 | 162 | God our Father, Thee we worship, | H. J. Middleton | 8.7.8.7. | Service of God - Father |
 | 163 | "Yet a little while," Thou'rt coming! | J. Pellatt | 8.7.8.7.8.7.8.7. | Prayer Meeting |
@@ -173,15 +173,15 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 165 | 'Tis not far off - the hour | Miss H. K. Burlingham | S.M. | Prayer Meeting; Gospel |
 | 166 | From scenes of conflict, burden, grief and care, | W. Lawrence | 10.10.10.10. | Prayer Meeting |
 | 167 | Precious, precious blood of Jesus, | Miss F. R. Havergal | 8.5.8.3. |  |
-| 168 | O blessed God, we praise Thee, | A. H. Griffiths | 7.6.7.6.7.6.7.6. |  |
+| 168 | O blessèd God, we praise Thee, | A. H. Griffiths | 7.6.7.6.7.6.7.6. |  |
 | 169 | O what a Saviour is Jesus the Lord! | A. Midlane | 10.10.10.10. Dactylic. |  |
-| 170 | Blessed God, with Christ before Thee | P. H. Hardwick | 8.7.8.7. | Service of God - God |
+| 170 | Blessèd God, with Christ before Thee | P. H. Hardwick | 8.7.8.7. | Service of God - God |
 | 171 | Blest Son of God, we worship Thee; | S. M. Watson | C.M. | Service of God - Lord Jesus - Worship |
 | 172 | O teach us more of Thy blest ways, | J. Hutton | C.M. | Reading |
 | 173 | Thou dwellest now, O God, midst fragrant praise | F. D. Waterfall | 10.10.10.10. | Service of God - God |
 | 174 | O patient, spotless One, | C. A. Bernstein | S.M. | Reading; Prayer Meeting |
 | 175 | Everlasting glory unto Jesus be! | Miss H. K. Burlingham | 11.11.11.11. Trochaic. | Gospel |
-| 176 | Blessed Lord, in love unceasing | Unknown | 8.7.8.7.8.7.8.7. | Prayer Meeting |
+| 176 | Blessèd Lord, in love unceasing | Unknown | 8.7.8.7.8.7.8.7. | Prayer Meeting |
 | 177 | O wilt thou to the Saviour come? | W. R. Mason | C.M. | Gospel |
 | 178 | Blest Father, infinite in grace, | J. N. Darby | C.M. | Service of God - Father |
 | 179 | O praise the Saviour for His love, | J. Taylor, 3rd | L.M. | Burial |
@@ -227,8 +227,8 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 219 | God is sending out the message | A. W. G. Turner | 8.7.8.7.8.7.8.7. | Gospel |
 | 220 | I could not do without Thee, | Miss F. R. Havergal | 7.6.7.6.7.6.7.6. | Gospel |
 | 221 | Jerusalem, the holy, | S. McCallum | 7.6.7.6.7.6.7.6. | Service of God - Trinity; Service of God - God; Care Meeting |
-| 222 | O Thou blessed Holy Spirit, | D. Lindberg | 8.7.8.7. | Service of God - Holy Spirit |
-| 223 | Thou blessed Holy Spirit, | D. H. Aris | 7.6.7.6.7.6.7.6. | Prayer Meeting |
+| 222 | O Thou blessèd Holy Spirit, | D. Lindberg | 8.7.8.7. | Service of God - Holy Spirit |
+| 223 | Thou blessèd Holy Spirit, | D. H. Aris | 7.6.7.6.7.6.7.6. | Prayer Meeting |
 | 224 | Though all the beasts on earth be slain | T. Kelly | 8.8.6.8.8.6. | Gospel |
 | 225 | O scenes of heavenly joy! | T. Porter | S.M. | Prayer Meeting |
 | 226 | O glorious Lord! what thoughts Thy mind did fill, | H. F. Nunnerley | 10.10.10.10. | Service of God - Lord Jesus - Brethren |
@@ -265,7 +265,7 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 257 | How ready e'en now is our God to impart | G. H. S. Price | 11.11.11.11. | Gospel |
 | 258 | Our God, from Thee in love divine | C. M. Menzies | 8.8.6.8.8.6. | Service of God - God |
 | 259 | Thou art, O Lord, the centre | M. W. Biggs | 7.6.7.6.7.6.7.6. | Service of God - Lord Jesus - Marital; Reading |
-| 260 | Blessed Spirit, Thee we worship, | H. J. Middleton | 8.7.8.7.8.7.8.7. | Service of God - Holy Spirit |
+| 260 | Blessèd Spirit, Thee we worship, | H. J. Middleton | 8.7.8.7.8.7.8.7. | Service of God - Holy Spirit |
 | 261 | Blest Spirit, we would sing to Thee, | S. McCallum | 8.8.8.8.6. | Service of God - Holy Spirit |
 | 262 | Great God of wonders! all Thy ways | S. Davies | 8.8.8.8.8.8. | Gospel |
 | 263 | Thy death, O Lord, and sorrow | M. W. Biggs | 7.6.7.6.7.6.7.6. | Service of God - Lord Jesus - 1st Hymn |
@@ -278,7 +278,7 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 270 | And shall we see Thy face, | J. N. Darby | S.M. | Prayer Meeting |
 | 271 | Our God is light: and though we go | Miss M. Bowly | C.M. | Prayer Meeting |
 | 272 | When I survey the wondrous cross | I. Watts | L.M. | Gospel |
-| 273 | How wondrous a Saviour is God's blessed Son! | L. H. Farrell | 11.11.11.11. | Gospel |
+| 273 | How wondrous a Saviour is God's blessèd Son! | L. H. Farrell | 11.11.11.11. | Gospel |
 | 274 | Lord Jesus, come, | Mrs. A. Dent | 4.6.8.8.4. | Reading; Prayer Meeting |
 | 275 | All men have sinned and short of glory come; | E. H. Chater | 10.10.10.10. | Gospel |
 | 276 | Have you not heard the joyful sound? | E. H. Chater | 8.8.8.8.4.4.6. | Gospel |
@@ -316,18 +316,18 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 308 | On earth the song begins, | J. Swain | 6.6.6.6.8.8. | Reading |
 | 309 | O God, Thy glory shines supreme; | W. M. Brown | C.M. | Service of God - God |
 | 310 | Blest Father, in Thy wondrous grace | A. F. G. Ward | C.M. | Service of God - Father |
-| 311 | Jesus, our Lord, on the throne of the Father Thou'rt crowned; | R. Arras | 14.14.4.7.8. | Service of God - Lord Jesus - 1st Hymn |
+| 311 | Jesus, our Lord, on the throne of the Father Thou'rt crownèd; | R. Arras | 14.14.4.7.8. | Service of God - Lord Jesus - 1st Hymn |
 | 312 | How great, O God, our portion in Thy love, | H.D'A. Champney | 10.10.10.10. | Service of God - God |
 | 313 | O wondrous Saviour! Jesus, Lord, | Miss S. M. Walker | 8.8.4.8.8.4. | Service of God - Lord Jesus - Worship; Gospel |
 | 314 | O God and Father, we our praises bring, | Mrs. S. Hedman | 10.10.10.10. | Service of God - God |
 | 315 | Glorious Lord, in adoration | R. Stott | 8.7.8.7.7.7. | Service of God - Lord Jesus - Worship |
 | 316 | Blest Father, we draw nigh, | A. Steven | S.M. | Service of God - Father |
-| 317 | O Lord, the bright and blessed hope, | E. Denny | C.M. | Prayer Meeting |
+| 317 | O Lord, the bright and blessèd hope, | E. Denny | C.M. | Prayer Meeting |
 | 318 | For us, O Lord, Thou camest from on high, | F. H. Parrot | 10.10.10.10. | Prayer Meeting |
-| 319 | Blessed God, we own Thy greatness | J. E. Mutton | 8.7.8.7.8.7.8.7. | Service of God - God |
+| 319 | Blessèd God, we own Thy greatness | J. E. Mutton | 8.7.8.7.8.7.8.7. | Service of God - God |
 | 320 | Father of lights, to Thee our hearts we lift | Unknown | 10.10.10.10. | Reading |
 | 321 | Wilt Thou yield to love's entreaty? | H. P. Wells | 8.5.8.3. | Gospel |
-| 322 | "Behold the Man!" O blessed Lord, | E. Carren | L.M. | Gospel |
+| 322 | "Behold the Man!" O blessèd Lord, | E. Carren | L.M. | Gospel |
 | 323 | "'Tis finished!" our blest Saviour said, | E. H. Chater | 8.8.6.8.8.6. | Gospel |
 | 324 | O come to the Saviour, He's calling today; | R. D. Edwards | 11.11.11.11. | Gospel |
 | 325 | Our blest God and Father, | J. Brewer | 6.6.6.5.6.6.6.5. | Service of God - Father |
@@ -346,7 +346,7 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 338 | The Lord is coming; lift your heads! | G. Gustafsson | C.M. | Prayer Meeting |
 | 339 | Lord, in Thy supper now we see | G. Gustafsson | 8.8.8.8.8.8. | Service of God - Lord Jesus - 1st Hymn |
 | 340 | Eternal King of those who reign, | A. W. Roach | 8.8.8.8.8.8. | Service of God - God |
-| 341 | O blessed Saviour, is Thy love | J. Stennett | C.M. | Service of God - Lord Jesus - 1st Hymn; Care Meeting |
+| 341 | O blessèd Saviour, is Thy love | J. Stennett | C.M. | Service of God - Lord Jesus - 1st Hymn; Care Meeting |
 | 342 | O Lord, the knowledge of Thy love | E. H. Chater | 8.8.8.8.8.8. | Prayer Meeting |
 | 343 | "Lord, what is man?" 'Tis Christ who died, | J. G. Deck | 8.8.8.8.8.8. | Ministry Meeting; Reading |
 | 344 | Wilt Thou come, or wilt thou linger? | H. Wreford | 8.5.8.3. | Gospel |
@@ -363,7 +363,7 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 355 | We bless Thee, Holy Spirit! | Miss E. Clewley | 7.6.7.6.7.6.7.6. | Service of God - Holy Spirit; Reading |
 | 356 | To Thee, our God, we render now | D. T. Holding | 8.7.8.7.8.7.8.7. Iambic. | Service of God - God |
 | 357 | The perfect righteousness of God | A. Midlane | L.M. | Gospel |
-| 358 | I heard the blessed story told, | A. J. H. Brown | C.M.D. | Gospel |
+| 358 | I heard the blessèd story told, | A. J. H. Brown | C.M.D. | Gospel |
 | 359 | O how precious Thine assembly | W. Lewis | 8.7.8.7.8.7.8.7. | Service of God - Lord Jesus - Marital; Reading |
 | 360 | We know Thee, Lord, as risen, | Unknown | 7.6.7.6.7.6.7.6. | Service of God - Lord Jesus - Marital; Reading |
 | 361 | Nought is detaining us, | Mrs. H. A. Berg | 6.4.6.4.6.6.6.4. | Service of God - Lord Jesus - Marital |
@@ -411,7 +411,7 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 403 | Father, now we come before Thee, | G. H. Brown | 8.7.8.7. | Prayer Meeting |
 | 404 | On His Father's throne is seated | Miss H. K. Burlingham | 8.7.8.7.4.7. | Gospel |
 | 405 | To God, in highest power supreme, | R. Holden | L.M.D. | Reading |
-| 406 | O blessed God, our souls are moved as one | G. H. S. Price | 10.10.10.10. | Service of God - God |
+| 406 | O blessèd God, our souls are moved as one | G. H. S. Price | 10.10.10.10. | Service of God - God |
 | 407 | O God, Thy grace no limit knows, | G. H. Brown | 8.8.8.8.8.8. | Gospel |
 | 408 | Thou Holy Comforter, we joy in thee, | R. Peart | 10.10.10.10. | Reading |
 | 409 | Come! for the Father speaks to thee from heaven, | G. H. Brown | 11.10.11.10. |  |
@@ -423,7 +423,7 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 415 | O Lord, what burdens Thou didst bear! | Mrs. A. R. C. Cousin | 8.6.8.6.8.6. | Gospel |
 | 416 | Father, now in adoration | D. T. Holding | 8.7.8.7.8.7.8.7. | Service of God - Father |
 | 417 | Who will hearken to the story | R. H. Grace | 8.7.8.7.8.7.8.7. | Gospel |
-| 418 | O Jesus, blessed Saviour, | E. Carren | 7.6.7.6. | Service of God - Lord Jesus - Worship |
+| 418 | O Jesus, blessèd Saviour, | E. Carren | 7.6.7.6. | Service of God - Lord Jesus - Worship |
 | 419 | Lord, Thou art with me! | Miss A. Ross | 5.4.5.4.5.4.5.4. | Gospel |
 | 420 | Glory, glory, glory, praise and adoration! | S. McCallum | 12.13.12.10. | Service of God - Trinity; Service of God - God |
 | 421 | What will it be when all life's toil is finished, | Miss A. Ross | 11.10.11.10. | Prayer Meeting |
@@ -441,7 +441,7 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 433 | Blest Comforter, Thou holy One, | F. Wompra | C.M. | Reading |
 | 434 | We see not all things yet | Mrs. S. Hedman | 6.6.6.6.6.6.6.6. | Care Meeting; Prayer Meeting |
 | 435 | On that same night, Lord Jesus, | G. W. Fraser | 7.6.7.6.7.6.7.6. | Service of God - Lord Jesus - 1st Hymn |
-| 436 | We treasure, Lord, Thy blessed name, | G. H. S. Price | 8.8.6.8.8.6. | Care Meeting; Prayer Meeting |
+| 436 | We treasure, Lord, Thy blessèd name, | G. H. S. Price | 8.8.6.8.8.6. | Care Meeting; Prayer Meeting |
 | 437 | O grace divine! the Saviour shed | E. Denny | L.M. | Gospel |
 | 438 | God in mercy sent His Son | Miss H. K. Burlingham | 7.7.7.7. | Gospel |
 | 439 | Jesus lingers still, 'tis for you He waits, | W. Lawrence | 10.7.10.7.Chorus 11.7.11.7. | Gospel |
