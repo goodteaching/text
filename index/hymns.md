@@ -121,12 +121,12 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 113 | Lord Jesus, come, Thy saints for Thee are waiting, | A. P. Gipps | 11.10.11.10. | Reading; Care Meeting; Prayer Meeting |
 | 114 | Lord Jesus, source of every grace, | J. N. Darby | C.M. | Reading |
 | 115 | Lead on, almighty Lord, | T. Kelly | S.M. | Reading |
-| 116 | Blest God and father, we confess | Mrs. A. M. Fennell | L.M. | Service of God - Father |
+| 116 | Blest God and Father, we confess | Mrs. A. M. Fennell | L.M. | Service of God - Father |
 | 117 | Lord, in past and distant ages, | A. G. Doughty | 8.7.8.7.8.7.8.7. | Service of God - Lord Jesus - Worship |
 | 118 | Glory be to God the Father, | J. F. Garland | 8.5.8.3. | Service of God - Trinity; Service of God - God |
-| 119 | Our God and father, we draw near to Thee | Miss N. Vergette | 10.10.10.10. | Service of God - Father |
+| 119 | Our God and Father, we draw near to Thee | Miss N. Vergette | 10.10.10.10. | Service of God - Father |
 | 120 | Father, in Thine eternal power, | J. N. Darby | L.M. | Service of God - Father; Prayer Meeting |
-| 121 | Blessed Spirit of the father, | E. Petersson | 8.7.8.7.8.7.8.7. | Service of God - Holy Spirit |
+| 121 | Blessèd Spirit of the Father, | E. Petersson | 8.7.8.7.8.7.8.7. | Service of God - Holy Spirit |
 | 122 | Christ is the Saviour of sinners, | H. Wreford | 8.7.8.7. Dactylic, Chorus 5.7.8.7. | Gospel |
 | 123 | God waits in grace with hands outstretched to bless - | A. J. Wigginton | 10.4.10.4.10.10. | Gospel |
 | 124 | Jesus, our Lord, Thou Morning Star, | Miss A. E. Price | C.M. |  |
@@ -416,7 +416,7 @@ ministry text is a backtick then `number:verse)`, e.g. (`272:4).
 | 408 | Thou Holy Comforter, we joy in thee, | R. Peart | 10.10.10.10. | Reading |
 | 409 | Come! for the Father speaks to thee from heaven, | G. H. Brown | 11.10.11.10. |  |
 | 410 | On the Lamb our souls are resting, | J. A. v. Poseck | 8.7.8.7. | Gospel |
-| 411 | Lord ! let us wait for Thee alone: | J. N. Darby | C.M. | Reading; Prayer Meeting |
+| 411 | Lord! let us wait for Thee alone: | J. N. Darby | C.M. | Reading; Prayer Meeting |
 | 412 | Lord Spirit, blest, of Thee we're taught, | Mrs. W. T. Petersen | L.M. | Reading |
 | 413 | "A little while" - the Lord shall come, | J. G. Deck | 8.8.8.8.8.8. | Prayer Meeting |
 | 414 | Once from glory's height descending, | A. G. Doughty | 8.7.8.7.4.7. | Gospel |
