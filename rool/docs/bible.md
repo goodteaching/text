@@ -28,8 +28,9 @@ and keep its shape:
 
 ## Citation syntax in the library
 
-Ministry articles carry their Scriptures on the line after the title, each
-reference prefixed with `@` and separated by semicolons:
+Ministry articles carry the Scriptures read at the beginning. In
+`ministry/index.json` they are the `scripture` of each article, each reference
+prefixed with `@` and separated by semicolons:
 
 ```
 @1 Timothy 2:1-4; @1 Timothy 3:14-16; @1 Timothy 4: 4-10; @1 Timothy 6:11
@@ -66,12 +67,11 @@ The script finds `bible/` by itself, wherever it is run from.
 
 ## What to expect
 
-Across the 389 ministry files there are 9,236 `@` citation lines. Of these
-**9,196 resolve**, producing 201,254 verses in the KJV. The forty that do not are
-either prose that happens to begin with `@` or genuine misprints (for example
-`@2 Cor 2:20-22`, where 2 Corinthians has thirteen chapters and no verses 20–22
-in chapter 2). Those forty should be reported with their article file, never
-silently dropped.
+In the 389 ministry volumes 7,511 articles have a `scripture`. Of these **7,508
+resolve**. The three that do not are two misprints (`@2 Corinthians 2:20-22`, a
+chapter with seventeen verses, in `fer15`, and `@1 John 2:28-3` in `gvw1`) and one
+that is prose, in `jnd30`. Report them with their article file; never silently
+drop them.
 
 ## Notes on use
 

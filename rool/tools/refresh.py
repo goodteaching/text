@@ -38,7 +38,8 @@ UA = {"User-Agent": "good-teaching-refresh/1.0"}
 
 # repository folder -> folder under --dest
 DIRS = [
-    ("ministry", "ministry"),
+    # the volumes as .json, made from the .txt files in the repository's ministry/
+    ("ministry-json", "ministry"),
     ("hymns", "hymns"),
     ("bible", "bible"),
     ("magazines", "magazines"),
@@ -54,9 +55,10 @@ DIRS = [
 FILES = [
     ("rool/tools/expand.py", "bible/expand.py"),
     ("rool/tools/hymns.py", "hymns/hymns.py"),
-    # the indexes sit together in the repository, but beside their texts here
-    ("index/ministry.json", "ministry/index.json"),
-    ("index/ministry.md", "ministry/Index.md"),
+    ("rool/tools/ministry.py", "ministry/ministry.py"),
+    # beside its texts here. The ministry index (index.json, Index.md) is not
+    # fetched: ministry.py makes it from the volumes at the end of each refresh
+    ("ministry/authors.json", "ministry/authors.json"),
     ("index/hymns.md", "hymns/Hymns Index.md"),
     ("rool/GoodTeaching.md", "Good Teaching/Docs/GoodTeaching.md"),
     ("rool/README.md", "Good Teaching/Docs/README.md"),
@@ -225,9 +227,9 @@ def main():
         print(f"{len(failed)} file(s) could not be downloaded:")
         for rel, err in failed[:10]:
             print(f"  {rel}: {err}")
-        print("run again to retry — the manifest was not updated")
+        print("run again to retry; they are left out of the manifest until then")
         return 1
-    ok = checks(dest)
+    ok = ministry_index(dest) and checks(dest)
     if SELF in written:
         self_update(dest)         # does not return if the script has changed
     return 0 if ok else 1
@@ -348,6 +350,19 @@ def house_rules_notice(written, previous, check_only=False, dest=None):
     print("  by a refresh; the owner pastes any change there by hand.")
 
 
+def ministry_index(dest):
+    """Make ministry/index.json and Index.md from the volumes just fetched."""
+    script = os.path.join(dest, "ministry", "ministry.py")
+    if not os.path.exists(script):
+        return True
+    import subprocess
+    r = subprocess.run([sys.executable, script, "--index", "--dir", os.path.dirname(script)],
+                       capture_output=True, text=True)
+    if r.returncode:
+        print(f"  the ministry index could not be made: {r.stderr.strip()[-200:]}")
+    return r.returncode == 0
+
+
 def checks(dest):
     ok = True
     idx = os.path.join(dest, "ministry", "index.json")
@@ -357,21 +372,27 @@ def checks(dest):
         vols = len(index)
         arts = sum(len(v.get("articles", [])) for v in index.values())
         root = os.path.join(dest, "ministry")
-        txt = {os.path.relpath(os.path.join(r, f), root).replace(os.sep, "/")
-               for r, _, fs in os.walk(root) for f in fs if f.endswith(".txt")}
-        print(f"  ministry: {len(txt)} text files, {vols} volumes, {arts} articles")
+        got = {w + "/" + f for w in os.listdir(root) if os.path.isdir(os.path.join(root, w))
+               for f in os.listdir(os.path.join(root, w)) if f.endswith(".json")}
+        print(f"  ministry: {len(got)} files, {vols} volumes, {arts} articles")
         # No expected totals here: they would need editing whenever text is added.
-        # What must hold is that index.json and the text files agree.
-        unindexed = sorted(t for t in txt - set(index) if "/symbols/" not in t)
-        missing = sorted(set(index) - txt)
+        # What must hold is that index.json and the volumes agree.
+        unindexed = sorted(got - set(index))
+        missing = sorted(set(index) - got)
         if unindexed:
-            print(f"    ! {len(unindexed)} text file(s) not in index.json "
-                  f"(e.g. {unindexed[0]}); index.json needs regenerating in the repository")
+            print(f"    ! {len(unindexed)} volume(s) not in index.json "
+                  f"(e.g. {unindexed[0]}); run ministry/ministry.py --index")
             ok = False
         if missing:
-            print(f"    ! {len(missing)} volume(s) in index.json have no text file "
+            print(f"    ! {len(missing)} volume(s) in index.json have no file "
                   f"(e.g. {missing[0]})")
             ok = False
+        import subprocess
+        r = subprocess.run([sys.executable, os.path.join(root, "ministry.py"), "--who", "jt18", "JT"],
+                           capture_output=True, text=True)
+        good = "James Taylor" in r.stdout
+        print("  speakers:", "JT in jt18 is James Taylor" if good else f"lookup failed ({r.stderr.strip()[:80]})")
+        ok = ok and good
     ini = os.path.join(dest, "initials", "jt.json")
     if os.path.exists(ini):
         with open(ini, encoding="utf-8") as f:

@@ -28,7 +28,7 @@ What to do, in order:
 5. Generate the index: `/rool-drive/hymns/hymns.py --index "Hymns Index.md"`.
 
 6. If this machine holds a ministry text library, run
-   `/rool-drive/hymns/hymns.py --scan <the .txt files>` and report how many
+   `/rool-drive/hymns/hymns.py --scan <the ministry files>` and report how many
    citations resolve. Citation format there is a backtick then `number:verse)`,
    e.g. (`272:4). References above hymn 456 cannot resolve — say so rather than
    guessing.
