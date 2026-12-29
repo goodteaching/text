@@ -10,6 +10,7 @@ The Good Teaching texts, in plain files that can be read, searched and corrected
 | `magazines/` | One `.json` per issue | No, made by scripts |
 | `initials/` | Speakers' initials, one `.json` per servant | No, made by scripts |
 | `index/` | Indexes of the ministry and hymns | No, made by scripts |
+| `corrections/` | Lists of suspected misprints, one spreadsheet per volume. Nothing in a list is changed in the text until it is agreed | Yes |
 | `rool/` | Instructions and the small scripts that a Rool machine runs | Yes |
 
 **Correcting something:** edit the `.txt` file (or, for the hymn details, the `.csv` lists). The `.json` files are made from those, so a change made in the `.json` would be lost the next time it is rebuilt.
