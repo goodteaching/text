@@ -59,7 +59,7 @@ python3 $S --search 'love so amazing'    # verses containing every word
 python3 $S --search 'Vater' --lang de --json
 python3 $S --search 'amazing|wondrous' --regex
 python3 $S --first-line 'When I survey'  # identify a hymn from its opening line
-python3 $S --scan ministry/jt/*.txt      # every reference in a file set
+python3 $S --scan ministry/jt/*.json     # every reference in a file set
 python3 $S --index "hymns/Hymns Index.md"   # regenerate the index
 ```
 

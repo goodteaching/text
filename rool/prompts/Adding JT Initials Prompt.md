@@ -2,7 +2,8 @@
 
 For a Rool machine that already holds the ministry texts at `/rool-drive/ministry`
 (with `index.json`). A machine built or refreshed from `GoodTeaching.md` already
-has this index and does not need the prompt.
+has this index, and has the names in the volumes themselves, so it does not need
+the prompt.
 
 ---
 

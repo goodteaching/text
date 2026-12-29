@@ -4,6 +4,11 @@ Who the initials in a reading stand for. There is one file per servant, named
 after his folder in `ministry/`. So far there is one: `initials/jt.json`, for
 the J. Taylor, Sr volumes (8,969 entries, volumes 1–100, 1,547 distinct initials).
 
+**The names are already in the volumes.** Each reading in `ministry/jt/` lists its
+`speakers` with the name and place from this index, chosen by volume and page, and
+`python3 ministry/ministry.py --who jt27 JT` looks one up. Use this file only to see
+what lies behind a name, such as the codes in `notes`.
+
 ## The file
 
 ```json
@@ -21,7 +26,7 @@ the J. Taylor, Sr volumes (8,969 entries, volumes 1–100, 1,547 distinct initia
 index gives them. `index_page` is the page of the scanned index the entry came
 from. Blanks are `null`.
 
-## How to use it (for `jt/` only)
+## The rules it is used by (for `jt/` only)
 
 - The volume is the number in the **filename**: `jt27` is Volume 27. Look up
   that volume and match the initials to get the name and place. The same

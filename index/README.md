@@ -11,3 +11,6 @@ Made by scripts: do not edit these by hand.
 `ministry.json` and `ministry.md` have to be rebuilt after any change to the
 ministry texts, or the line numbers fall out of step. `index/build_index.py` in
 the private `goodteaching/tools` repository does that.
+
+The Rool library no longer uses these two: it makes its own index from
+`ministry-json/`.

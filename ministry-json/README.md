@@ -2,6 +2,8 @@
 
 One `.json` for each volume in `ministry/`: `ministry/jt/jt18.txt` becomes `ministry-json/jt/jt18.json`. **Made by a script: do not edit these by hand.** Correct the `.txt`, then run `ministry-json/build_json.py` from the private `goodteaching/tools` repository, which rewrites the volumes that changed.
 
+The Rool library reads these files, as `ministry/` on the machine. A correction in a `.txt` reaches Rool only when its `.json` has been rebuilt and merged too.
+
 In these files the reading is already done: who is speaking, where an article begins, which paragraph runs over a page, what Scripture is referred to, and which footnote belongs where. Each paragraph is on a line of its own.
 
 ## A volume

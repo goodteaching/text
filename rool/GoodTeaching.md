@@ -24,11 +24,12 @@ the `github.com` address is the one to read in a browser.)
 
 ## 1. What gets built
 
-Five data sets, from the folders of the same names in the repository.
+Five data sets. Four come from the folders of the same names in the repository;
+`ministry/` comes from `ministry-json/`, which a script makes from the `.txt` files.
 
 | Folder | Contents | Files | Size |
 |---|---|---|---|
-| `ministry/` | 389 volumes of ministry text, 13,659 articles, `index.json`, `authors.json` | 389 `.txt` + indexes | ~218 MB |
+| `ministry/` | 389 volumes of ministry, 13,659 articles, with `ministry.py`, `index.json`, `authors.json` | 389 `.json` + index | ~230 MB |
 | `magazines/` | every issue of *A Word in its Season* and *Notes of Ministry*, one new issue of each a month (1,297 in December 2026; a refresh prints the current count) | one `.json` per issue | ~75 MB |
 | `bible/` | KJV and Darby verse text, with `expand.py` | 2 JSON + 2 folders | ~22 MB |
 | `hymns/` | 456 hymns in EN/DE/IT/NL, index, `hymns.py` | 2 files + 1 index | ~3 MB |
@@ -48,7 +49,7 @@ curl -fsSL https://raw.githubusercontent.com/goodteaching/text/main/rool/tools/r
 python3 /tmp/refresh.py
 ```
 
-The first run downloads the whole data set, about 300 MB, in roughly half a
+The first run downloads the whole data set, about 320 MB, in roughly half a
 minute on a good connection. It writes only into `/rool-drive` and leaves
 everything else alone. Python 3.8 or later; standard library only; no `pip`.
 
@@ -117,9 +118,14 @@ changed (the recreate prompt or `Machine Settings.md`); redo step 4 of the
 recreate prompt for those. The settings boxes in the Rool app are outside the
 reach of any refresh, but memory carries their rules, so nobody has to paste.
 
-**Re-run the checks after any refresh.** If the repository gains text files but
-`ministry/index.json` is not regenerated, the article count falls out of step and
-the refresh will say so.
+**Re-run the checks after any refresh.** The refresh makes `ministry/index.json`
+and `ministry/Index.md` again from the volumes each time, so they always agree.
+
+**From .txt to .json.** Until the end of December 2026 `ministry/` held `.txt`
+files. The first refresh after that takes them away and puts the `.json` files in
+their place: the same volumes and pages, with speakers, articles and footnotes
+already worked out. Nothing has to be done by hand except what the `HOUSE RULES
+CHANGED` and `MEMORY CHANGED` lines ask for.
 
 ## 4. What to read next
 
@@ -130,8 +136,8 @@ the one that matches the work in hand. On an installed machine they are all in
 | Document | Read it for |
 |---|---|
 | `bible.md` | `bible/` — the KJV and Darby files, the `@` citation syntax, and every flag of `expand.py` |
-| `ministry.md` | `ministry/` — file structure, article headings, page numbers, `index.json` |
-| `initials.md` | `initials/` — how to find a speaker's name from his initials |
+| `ministry.md` | `ministry/` — the layout of a volume, `index.json`, and every flag of `ministry.py` |
+| `initials.md` | `initials/` — the index that the speakers' names come from |
 | `hymns.md` | `hymns/` — the 13 tables in `hymns.json`, hymn citation syntax, and every flag of `hymns.py` |
 | `magazines.md` | `magazines/` — the schema of the issue files. Written by the repository owner; not reproduced here |
 | `prompts/` | Stand-alone prompts that rebuild each data set on a machine that has none of these files |
@@ -142,23 +148,22 @@ the one that matches the work in hand. On an installed machine they are all in
 The installer runs these itself at the end of a build. They can be run by hand:
 
 ```bash
-find /rool-drive/ministry -name '*.txt' | wc -l                        # 389
+ls /rool-drive/ministry/*/*.json | wc -l                                # 389
 jq '[.[] | .articles | length] | add' /rool-drive/ministry/index.json  # 13659
 jq 'length' /rool-drive/ministry/index.json                            # 389
 jq '.entries | length' /rool-drive/initials/jt.json                    # 8969
 ls /rool-drive/magazines/*/*.json | wc -l                              # grows monthly; see below
+python3 /rool-drive/ministry/ministry.py --who jt18 JT                 # James Taylor, New York
 python3 /rool-drive/hymns/hymns.py --hymn 272                          # When I survey
 python3 /rool-drive/bible/expand.py --trans Darby "@John 3: 16"        # For God so loved
 ```
 
 The ministry totals change only when a volume is added. The refresh does not
-compare them with fixed numbers; it checks that `index.json` and the text files
+compare them with fixed numbers; it checks that `index.json` and the volumes
 agree, and prints the totals. Two particular cases:
 
-- **a text file not in `index.json`** — text has been added and `index.json`
-  needs regenerating in the repository (it is `index/ministry.json` there),
-  otherwise the new articles are unreachable through the index. Once it is
-  regenerated, update the ministry figures in this file.
+- **the ministry count has risen** — a volume has been added; update the ministry
+  figures in this file.
 - **the magazine count has risen** — a new issue has been added each month;
   that is expected and nothing needs doing. Only a fall is worth investigating.
 
@@ -172,11 +177,11 @@ refresh says so and the memory copy is replaced from it (section 3).
 - **The text is the authority.** Tools resolve references; they do not correct
   them. Where a citation is a misprint in the source, say so and leave it.
 - **Never guess a reference.** If a lookup returns nothing, give the article
-  file and line and quote what the text actually says.
+  file and page and quote what the text actually says.
 - **Cite the place.** Article title, file, page number. A quotation from these
   volumes without its page is not much use to a preacher or a student. Quote the
-  page without braces — "page 23" or "p. 23", never `{23}`. In `gvw` the `{N}`
-  markers are article numbers, not printed pages: cite the volume and article
+  page without braces — "page 23" or "p. 23", never `{23}`. In `gvw` the page
+  numbers are article numbers, not printed pages: cite the volume and article
   title instead.
 - **Name the servants with honour.** Brother, or brothers; never "man" or "men".
   In the ministry volumes, always "Mr Surname" — Mr Taylor, Mr Coates,
@@ -189,11 +194,13 @@ refresh says so and the memory copy is replaced from it (section 3).
   magazine gives him — Alan Munro, Richard Brown — without an honorific. The
   rule follows the source, not the person.
 - **Initials in dialogue are rendered without dots and in bold**: **JT**: …
-- **Identify a speaker by volume, then initial.** The volume is the number in the
-  filename (`jt27` is Volume 27); look that volume up in `initials/jt.json` and
-  match the initials to get the name and locality. `initials/jt.json` is the
-  initials index for the JT volumes and applies only to `jt/` — for any other
-  folder, the speaker is the writer whose folder the file sits in.
+- **Identify a speaker from the article's own list.** Every reading in `ministry/`
+  lists its `speakers`, with name and place where they are known;
+  `ministry.py --who jt18 WHB` looks one up. `either` means that more than one
+  brother fits, and `uncertain` that the index is in doubt: say so. Initials
+  without a name are given as printed. The same initials may be another brother in
+  another volume, so never carry a name across. In an address no speaker is
+  marked: it is the writer whose folder the file sits in.
 - **Do not blend traditions.** Note the stream a source speaks from; where
   servants genuinely disagree, set out the positions fairly.
 - **Articles, not "pieces".** The contents of a magazine issue are **articles**;
@@ -209,18 +216,25 @@ refresh says so and the memory copy is replaced from it (section 3).
 
 Not faults, and not to be "fixed":
 
-- **Page numbers are at the start of a page**, as `{N}`; a volume title appears as
-  `{#…}`.
+- **Page numbers inside a paragraph** are written `{N}` where page N begins. Each
+  paragraph's `page` is the page that it starts on.
 - **Hymn references** are written with a backtick, number, colon, verse and a
   closing bracket: `` `272:4) ``. Verse 0 is the chorus. Seven references point
   above hymn 456 and cannot resolve; say they are outside the collection.
-- **`@` lines** are the Scriptures read under an article title. 9,196 of 9,236
-  resolve. The forty that do not are prose that happens to begin with `@`, or
-  genuine misprints such as `@2 Cor 2:20-22` — 2 Corinthians has thirteen
-  chapters. Report them with the file; do not invent a reference.
+- **Scriptures read** at the beginning are in the article's `scriptures`. 7,511
+  articles have them and all but three resolve. Those three are two misprints —
+  `2 Corinthians 2:20-22`, a chapter with seventeen verses, and
+  `1 John 2:28-3` — and one that is prose. Report them with the file; do not
+  invent a reference.
+- **`�`** is a letter lost from the J. N. Darby volumes before 2011, mostly in
+  French and German words. Quote it as it stands and say that a letter is missing.
+- **Greek** in the J. N. Darby volumes was turned into Greek letters by a script and
+  has not been checked by a reader of Greek. Say so when a point rests on it.
+- **"(see footnote)"** in `jnd43` to `jnd47`: the footnotes themselves are not in
+  the text. Say so; do not supply one.
 - **The article header volume is not the JT initials volume.** `jt27` may show
   "Volume 87" in its header — that is the Ministry-series numbering. For speakers,
-  use the filename number.
+  use the article's own list, or the filename number.
 
 ## 8. Troubleshooting
 
@@ -231,7 +245,7 @@ Not faults, and not to be "fixed":
 | `HTTP Error 403` after many runs | GitHub's unauthenticated limit of 60 listing requests an hour | wait an hour; normal refreshes use two |
 | Downloads stall | connection dropped | run again; nothing partial was kept |
 | Checks report a count mismatch | the repository changed | see section 5, then correct the total in this file |
-| Space is short | a first build needs about 300 MB | `du -sh /rool-drive/*` shows where it went |
+| Space is short | a first build needs about 330 MB | `du -sh /rool-drive/*` shows where it went |
 
 ## 9. A different repository or branch
 

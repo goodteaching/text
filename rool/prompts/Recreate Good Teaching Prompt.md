@@ -2,14 +2,14 @@
 
 Paste the whole of the block below into a fresh Rool Machine that has nothing in
 its drive and nothing in its memory. It rebuilds this machine: the five data sets,
-the two lookup tools, the refresh script, the documentation, and the two memory
+the three lookup tools, the refresh script, the documentation, and the two memory
 objects that carry the house rules and the library reference.
 
 Nothing is attached and nothing is private: every byte comes from
 `goodteaching/text` over `raw.githubusercontent.com`.
 
 The machine needs the **pro** plan, or **plus** at a pinch. A first build is about
-315 MB on disk (ministry 215 MB, magazines 75 MB, bible 22 MB, hymns 3.4 MB);
+330 MB on disk (ministry 230 MB, magazines 75 MB, bible 22 MB, hymns 3.4 MB);
 standard's 1 GB is tight once conversations and objects are counted.
 
 ---
@@ -29,7 +29,8 @@ Build the Good Teaching library on this machine, from scratch, and set up its me
    is one command.
 
 2. Run the section 5 checks and report the numbers. Expect exactly:
-   389 .txt files in ministry, 389 index entries, 13,659 articles,
+   389 .json volumes in ministry, 389 index entries, 13,659 articles,
+   ministry.py --who jt18 JT -> James Taylor, New York,
    8,969 JT initials entries, 1,297 magazine issues (awiis 646, nom 651),
    hymns.py --hymn 272 -> "When I survey the wondrous cross",
    expand.py --trans Darby "@John 3: 16" -> "For God so loved the world".
@@ -39,8 +40,8 @@ Build the Good Teaching library on this machine, from scratch, and set up its me
 
 3. Read the other documents in that folder as the work requires:
    bible.md (bible/, @ citation syntax, expand.py flags),
-   ministry.md (file structure, article headings, page numbers, indexes),
-   initials.md (finding a speaker's name from his initials),
+   ministry.md (layout of a volume, ministry.py flags, index),
+   initials.md (the index the speakers' names come from),
    hymns.md (the 13 tables, hymn citation syntax, hymns.py flags),
    magazines.md (issue schema). Keep all the .md files on the machine, in
    /rool-drive/Good Teaching/Docs/, since they are the manual.
@@ -56,32 +57,33 @@ Build the Good Teaching library on this machine, from scratch, and set up its me
    name: Good Teaching — house rules        kind: rules
    body:
 The text is the authority. Tools resolve references; they do not correct them. Where a citation is a misprint in the source, say so and leave it.
-Never guess a reference. If a lookup returns nothing, give the article file and line and quote what the text actually says.
-Cite the place. Article title, file, page number. A quotation from these volumes without its page is not much use to a preacher or a student. Quote the page without braces — "page 23" or "p. 23", never {23}. In gvw the {N} markers are article numbers, not printed pages: cite the volume and article title instead.
+Never guess a reference. If a lookup returns nothing, give the article file and page and quote what the text actually says.
+Cite the place. Article title, file, page number. A quotation from these volumes without its page is not much use to a preacher or a student. Quote the page without braces — "page 23" or "p. 23", never {23}. In gvw the page numbers are article numbers, not printed pages: cite the volume and article title instead.
 Name the servants with honour. Brother, or brothers; never "man" or "men". In the ministry volumes, always "Mr Surname" — Mr Taylor, Mr Coates, Mr Gardiner — never the bare surname, in prose, citations and summaries alike, and never the first name alone. After the full name, "the brother" may be used. For a sister, Mrs, Miss or Sister with the surname.
 Titles follow the medium. In the ministry volumes a servant is Mr or Mrs/Miss with the surname — Mr Taylor — never the bare surname or the first name alone. In the magazines a servant is first name and surname as the magazine gives him — Alan Munro, Richard Brown — without an honorific. The rule follows the source, not the person.
 Initials in dialogue are rendered without dots and in bold: JT: …
-Identify a speaker by volume, then initial. The volume is the number in the filename (jt27 is Volume 27); look that volume up in initials/jt.json and match the initials to get the name and locality. initials/jt.json is the initials index for the JT volumes and applies only to jt/ — for any other folder, the speaker is the writer whose folder the file sits in.
+Identify a speaker from the article's own list. Every reading in ministry/ lists its speakers, with name and place where they are known; ministry.py --who jt18 WHB looks one up. either means that more than one brother fits, and uncertain that the index is in doubt: say so. Initials without a name are given as printed. The same initials may be another brother in another volume, so never carry a name across. In an address no speaker is marked: it is the writer whose folder the file sits in.
 Do not blend traditions. Note the stream a source speaks from; where servants genuinely disagree, set out the positions fairly.
 Articles, not "pieces". The contents of a magazine issue are articles; so are the contents of a ministry volume. Never "piece", "item" or "entry". A meeting transcribed with several speakers is a reading; a single continuous address is an address. A hymn or a poem printed in an issue is still an article.
 These rules prevail. Where they and the machine's custom instructions in the Rool app differ, these rules bind: they are the current wording, kept so by a refresh; the settings box is only a copy.
 
    name: Good Teaching — library reference     kind: reference
    body:
-LIBRARY (from github.com/goodteaching/text; totals verified 25 Dec 2026):
-/rool-drive/ministry — 389 volumes, 13,659 articles, 15 writer folders (ajg cac chm fer grc gvw jbs jdg jgb jnd jr jt smc wj wjh), index.json, Index.md, authors.json (names by folder), volume_titles.json. 389 txt files.
+LIBRARY (from github.com/goodteaching/text; totals verified 29 Dec 2026):
+/rool-drive/ministry — 389 volumes, 13,659 articles, 15 writer folders (ajg cac chm fer grc gvw jbs jdg jgb jnd jr jt smc wj wjh), one .json each, index.json, Index.md, authors.json, ministry.py.
 /rool-drive/initials — jt.json (8,969 entries, JT volumes 1-100 only).
 /rool-drive/magazines — 1,297 issues: awiis/ (A Word in its Season, 646), nom/ (Notes of Ministry, 651).
 /rool-drive/bible — KJV.json, Darby.json, expand.py. /rool-drive/hymns — hymns.json, index, hymns.py. 456 hymns EN/DE/IT/NL; 13 tables in hymns.json.
 Full documentation: /rool-drive/Good Teaching/Docs/ (GoodTeaching.md build+checks, ministry.md, initials.md, bible.md, hymns.md, magazines.md).
 
 TOOLS:
+python3 /rool-drive/ministry/ministry.py --search heavenly calling   (--exact, --in jt or jt18, --speaker JT; --titles, --read "Hebrews 9", --volume jt18, --article jt18 3, --page jt18 248, --who jt18 WHB)
 python3 /rool-drive/bible/expand.py --trans Darby "@John 3: 16"   (also --json, --dir; KJV default)
 python3 /rool-drive/hymns/hymns.py --hymn 272                      (also --scan)
 Refresh from repo: python3 "/rool-drive/Good Teaching/refresh.py"  (--check to preview; manifest.json tracks blobs). Re-run the section-5 checks after any refresh.
 
-READING THE TEXTS: index.json line is 1-based and points at the title, so sed -n '3,40p' file reads from the title. Find an article by index, not by grepping titles (they recur across volumes).
-QUIRKS: initials/jt.json is the JT initials index and applies only to jt/ — for any other folder, the speaker is the writer whose folder the file sits in. Page numbers sit at the start of a page in the source as {N} — strip the braces when citing (p. 358); a line `{#…}` is a markdown volume-title heading, so print the title plainly (CHRIST IN US) and never the marker. Hymn references look like `272:4); 541 across the ministry, 534 resolve, seven point above hymn 456 and are outside the collection. @-lines are the Scriptures read under a title; 9,236 of them, 9,196 resolve; the rest are misprints or prose — report them, never invent a reference. In index.json the gvw `pages` value equals its article count: not a real page count, do not cite it. In a jt/ file the number in the article header is the Ministry-series numbering, not the scribe volume; to identify a speaker use the filename number and initials/jt.json. If a refresh prints HOUSE RULES CHANGED, re-read section 6 of Good Teaching/Docs/GoodTeaching.md and replace the house rules in /space/library/house-rules.json with it. If it prints MEMORY CHANGED, redo step 4 of Good Teaching/Prompts/Recreate Good Teaching Prompt.md for the objects it names.
+READING THE TEXTS: search, open and cite the ministry with ministry.py; every result carries its article title, file, page and speaker. In a volume's .json each paragraph is one line, with page, speaker, text, refs and notes. Marks in text: *italics*, @ before a Scripture, {23} where page 23 begins, [^1] a footnote: leave them out of quotations.
+QUIRKS: speakers' names are known for jt/ volumes 1-100 only. Hymn references look like `272:4); 541 across the ministry, 534 resolve, seven point above hymn 456 and are outside the collection. gvw page numbers are article numbers: do not cite them. The number in a jt/ article header is the Ministry-series numbering, not the volume. In jnd/, � is a lost letter, the Greek is unchecked, and the notes behind "(see footnote)" in jnd43-47 are missing: say so, never supply them. If a refresh prints HOUSE RULES CHANGED, re-read section 6 of Good Teaching/Docs/GoodTeaching.md and replace the house rules in /space/library/house-rules.json with it. If it prints MEMORY CHANGED, redo step 4 of Good Teaching/Prompts/Recreate Good Teaching Prompt.md for the objects it names.
 
    The other two bodies come from /rool-drive/Good Teaching/Prompts/Machine
    Settings.md, which the build has just mirrored. Copy them exactly:
