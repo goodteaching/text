@@ -81,6 +81,8 @@ MEMORY_SOURCES = {
     "Good Teaching/Prompts/Machine Settings.md": "tone of voice, custom instructions",
 }
 
+NOTICED = [HOUSE_RULES, *MEMORY_SOURCES]
+
 STATE_DIR, STATE_FILE = "Good Teaching", "manifest.json"
 
 
@@ -171,6 +173,8 @@ def main():
         summarise(new, changed, removed, len(current) - len(todo), args.check)
         if args.check:
             house_rules_notice(todo, previous, check_only=True)
+        else:
+            house_rules_notice(handed_over(dest), previous, dest=dest)
         return 0
 
     print(f"downloading {len(todo)} of {len(current)} files from {REPO} @ {args.branch} ...")
@@ -215,7 +219,8 @@ def main():
         print(f"  written in {time.time() - t0:.0f}s")
     summarise(new, changed, removed, len(current) - len(todo), False)
     written = [p for p in todo if p not in dict(failed)]
-    house_rules_notice(written, previous, dest=dest)
+    # what the memory notices are about; they are printed last, where they are seen
+    noticed = sorted(set(written if previous else []) | set(handed_over(dest)))
 
     if failed:
         optional = [f for f in failed if f[0] in (d for _, d in FILES)]
@@ -228,10 +233,12 @@ def main():
         for rel, err in failed[:10]:
             print(f"  {rel}: {err}")
         print("run again to retry; they are left out of the manifest until then")
+        house_rules_notice(noticed, previous, dest=dest)
         return 1
     ok = ministry_index(dest) and checks(dest)
     if SELF in written:
-        self_update(dest)         # does not return if the script has changed
+        self_update(dest, noticed)  # does not return if the script has changed
+    house_rules_notice(noticed, previous, dest=dest)
     return 0 if ok else 1
 
 
@@ -266,10 +273,11 @@ def summarise(new, changed, removed, same, check_only):
           + f" {len(new) + len(changed)}, deleted {len(removed)}; {same} unchanged")
 
 
-def self_update(dest):
+def self_update(dest, noticed):
     """This script is mirrored like any other file. When the repository's copy
     has changed, run the new one once, so that anything it now mirrors or checks
-    (and the old one did not) arrives in the same refresh."""
+    (and the old one did not) arrives in the same refresh. The new copy is told
+    which files this one wrote, so that it can print the memory notices."""
     if os.environ.get("GT_REFRESH_REEXEC"):
         return                    # already the new copy; never loop
     new = os.path.join(dest, SELF)
@@ -280,7 +288,25 @@ def self_update(dest):
     print(f"refresh.py itself was updated from the repository; running the new copy")
     sys.stdout.flush()
     os.environ["GT_REFRESH_REEXEC"] = "1"
+    os.environ["GT_REFRESH_WROTE"] = json.dumps([p for p in noticed if p in NOTICED])
     os.execv(sys.executable, [sys.executable, new] + sys.argv[1:])
+
+
+def handed_over(dest):
+    """The documents behind the core memory that the copy of this script before
+    this one wrote, when that copy has just updated itself and started this one.
+    Without this the notices about them would be missing from the end of the
+    output, since nothing is left for this copy to write."""
+    if not os.environ.get("GT_REFRESH_REEXEC"):
+        return []
+    if "GT_REFRESH_WROTE" in os.environ:
+        return json.loads(os.environ["GT_REFRESH_WROTE"])
+    # started by a copy from before 29 December 2026, which does not say: go by
+    # the time the files were written
+    def fresh(rel):
+        path = os.path.join(dest, rel)
+        return os.path.exists(path) and time.time() - os.path.getmtime(path) < 900
+    return [p for p in NOTICED if fresh(p)]
 
 
 def house_rules_bullets(text):
