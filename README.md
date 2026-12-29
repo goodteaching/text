@@ -5,6 +5,7 @@ The Good Teaching texts, in plain files that can be read, searched and corrected
 | Folder | What belongs there | Edited by hand? |
 |---|---|---|
 | `ministry/` | The ministry volumes, one `.txt` per volume, with the author and title lists | Yes |
+| `ministry-json/` | The same volumes, one `.json` each, with speakers, articles, Scriptures and footnotes worked out | No, made by a script |
 | `hymns/` | 456 hymns in English, German, Italian and Dutch: one `.txt` per hymn per language, and `.csv` lists. `hymns.json` is made from them by a script | Yes, except `hymns.json` |
 | `bible/` | KJV and Darby text, and the Darby footnotes | No |
 | `magazines/` | One `.json` per issue | No, made by scripts |
