@@ -73,4 +73,4 @@ It was exported on 25 December 2026 from the goodteaching.org database. The data
 - **Double spaces** are single, in 13 hymns. Stray spaces are gone from five metres and one author's dates.
 - Two metres that nothing used (ids 102 and 121, doubles of 53 and 36) are left out.
 
-Misprints that were already in the database are still there, such as `bene?n` for `beneên` in the Dutch. The build lists many of them as warnings.
+Some likely misprints that were already in the database are still there, such as `Vre?` for `Vreê` in Dutch hymn 183.
